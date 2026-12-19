@@ -1,0 +1,22 @@
+patch_name: ESWA_WJCT_Robustness_Patch_V1
+purpose: >-
+  Mechanism-aligned robustness validation for WJCT. This patch is designed to be
+  extracted directly into ESWA_CausalContext_ExtraExperiments_V1. It reuses the
+  existing source-project manifests/caches/WJCT checkpoints and trains only the
+  missing CE checkpoints needed for paired robustness evaluation.
+
+seeds:
+  core: [42, 48, 51]
+  full: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+
+evaluation:
+  quarters: 4
+  stream_context_chunks: 10
+  stream_drop_counts: [1, 2, 3]
+  feature_drop_quarters: [1, 2]
+  batch_size: 256
+  num_workers: 0
+
+statistics:
+  bootstrap_replicates: 10000
+  seed: 20261027

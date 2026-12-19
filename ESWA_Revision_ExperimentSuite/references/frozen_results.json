@@ -1,0 +1,6101 @@
+{
+  "source_note": "Read-only snapshots of user-supplied original archives, not generated experiments.",
+  "datasets": {
+    "shipsear": {
+      "profile": {
+        "sample_rate": 16000,
+        "clip_seconds": 3.0,
+        "n_fft": 4096,
+        "win_length": 4096,
+        "hop_length": 1024,
+        "n_mels": 128,
+        "power": 2.0,
+        "waveform_zscore": true,
+        "center": true,
+        "mel_scale": "htk",
+        "cache_dtype": "float32",
+        "batch_size": 256,
+        "lr": 0.0003,
+        "weight_decay": 0.0001,
+        "epochs": 100,
+        "early_stop_patience": 12,
+        "warmup_epochs": 5,
+        "min_lr_ratio": 0.05,
+        "grad_clip_norm": 5.0,
+        "label_smoothing": 0.0
+      },
+      "cbjs": {
+        "clips_per_context": 10,
+        "contexts_per_batch": 12,
+        "steps_per_epoch": 24,
+        "contiguous_context": true,
+        "recording_sampling": "proportional_to_valid_context_windows"
+      },
+      "model": {
+        "num_classes": 5,
+        "channels": [
+          20,
+          32,
+          48,
+          80
+        ],
+        "dropout": 0.2,
+        "moment_project_kernel": 5,
+        "variant": "tmsr_meanstd",
+        "max_total_params": 200000
+      },
+      "eps": 1e-06,
+      "source_name": "ShipsEar_CausalContext_PaperSuite_V1_Standalone",
+      "seeds": {
+        "42": {
+          "manifest_sha256": "addea0a20e9da8f9146aac8698226803fb2562d13014a8152b08552783dd8529",
+          "split_counts": {
+            "train": 2525,
+            "val": 446,
+            "test": 767
+          },
+          "ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6544980443285529,
+              "macro_f1": 0.6439501376882644
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.6571428571428571,
+              "macro_f1": 0.6300522466039707
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7285714285714285,
+              "macro_f1": 0.6985964912280702
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6766623207301173,
+              "macro_f1": 0.6651817558334054
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.7,
+              "macro_f1": 0.6752380952380952
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7428571428571429,
+              "macro_f1": 0.7124095598798486
+            },
+            "trajectory": {
+              "3": {
+                "n": 70,
+                "accuracy": 0.7,
+                "macro_f1": 0.6752380952380952
+              },
+              "6": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.7039960039960039
+              },
+              "9": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.7055547960811118
+              },
+              "12": {
+                "n": 70,
+                "accuracy": 0.7,
+                "macro_f1": 0.6783208020050125
+              },
+              "15": {
+                "n": 70,
+                "accuracy": 0.7142857142857143,
+                "macro_f1": 0.6901299859819039
+              },
+              "18": {
+                "n": 70,
+                "accuracy": 0.7142857142857143,
+                "macro_f1": 0.6901299859819039
+              },
+              "21": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.703229232010996
+              },
+              "24": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.7124095598798486
+              },
+              "27": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.7124095598798486
+              },
+              "30": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.7124095598798486
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6544980443285529,
+              "macro_f1": 0.6439501376882644
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7285714285714285,
+              "macro_f1": 0.6985964912280702
+            },
+            "n_contexts": 70
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/shipsear/seed42/eval.json",
+            "wjct": "outputs/seed42/streaming_official.json",
+            "robustness_ce": "outputs/wjct_robustness/shipsear/seed42/ce.json"
+          }
+        },
+        "43": {
+          "manifest_sha256": "7b0a1c3bbdf2096201d1aa3765b677ed683c93ac831a8ec36107a98aea070139",
+          "split_counts": {
+            "train": 2525,
+            "val": 446,
+            "test": 767
+          },
+          "ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6805736636245111,
+              "macro_f1": 0.6737146201812918
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.6428571428571429,
+              "macro_f1": 0.6215389185977422
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7285714285714285,
+              "macro_f1": 0.7025988700564973
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6505867014341591,
+              "macro_f1": 0.6211706165313194
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.6428571428571429,
+              "macro_f1": 0.5967503854184961
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7,
+              "macro_f1": 0.684778614652763
+            },
+            "trajectory": {
+              "3": {
+                "n": 70,
+                "accuracy": 0.6428571428571429,
+                "macro_f1": 0.5967503854184961
+              },
+              "6": {
+                "n": 70,
+                "accuracy": 0.6714285714285714,
+                "macro_f1": 0.6377090154152387
+              },
+              "9": {
+                "n": 70,
+                "accuracy": 0.6714285714285714,
+                "macro_f1": 0.6405324915940438
+              },
+              "12": {
+                "n": 70,
+                "accuracy": 0.7,
+                "macro_f1": 0.6780813833802236
+              },
+              "15": {
+                "n": 70,
+                "accuracy": 0.7142857142857143,
+                "macro_f1": 0.6963255619153985
+              },
+              "18": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.7100072432275822
+              },
+              "21": {
+                "n": 70,
+                "accuracy": 0.7142857142857143,
+                "macro_f1": 0.7039829188280387
+              },
+              "24": {
+                "n": 70,
+                "accuracy": 0.7,
+                "macro_f1": 0.6901843468086662
+              },
+              "27": {
+                "n": 70,
+                "accuracy": 0.7,
+                "macro_f1": 0.6877659680938369
+              },
+              "30": {
+                "n": 70,
+                "accuracy": 0.7,
+                "macro_f1": 0.684778614652763
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6688396349413298,
+              "macro_f1": 0.6615700436868222
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7,
+              "macro_f1": 0.6782828282828284
+            },
+            "n_contexts": 70
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/shipsear/seed43/eval.json",
+            "wjct": "outputs/seed43/streaming_official.json",
+            "robustness_ce": "outputs/wjct_robustness/shipsear/seed43/ce.json"
+          }
+        },
+        "44": {
+          "manifest_sha256": "2fa54add129933eb50d3c47d4580fc011e2f9b52f1355336c475374c8d529670",
+          "split_counts": {
+            "train": 2525,
+            "val": 446,
+            "test": 767
+          },
+          "ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6558018252933507,
+              "macro_f1": 0.6294641573257453
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.5857142857142857,
+              "macro_f1": 0.5306206693203597
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7142857142857143,
+              "macro_f1": 0.6547619047619048
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.711864406779661,
+              "macro_f1": 0.701213543542817
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.7142857142857143,
+              "macro_f1": 0.6849439775910364
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7857142857142857,
+              "macro_f1": 0.7454227168652002
+            },
+            "trajectory": {
+              "3": {
+                "n": 70,
+                "accuracy": 0.7142857142857143,
+                "macro_f1": 0.6849439775910364
+              },
+              "6": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.7074720090934925
+              },
+              "9": {
+                "n": 70,
+                "accuracy": 0.7142857142857143,
+                "macro_f1": 0.6818181818181819
+              },
+              "12": {
+                "n": 70,
+                "accuracy": 0.7142857142857143,
+                "macro_f1": 0.6846006144393242
+              },
+              "15": {
+                "n": 70,
+                "accuracy": 0.7142857142857143,
+                "macro_f1": 0.6919352874389588
+              },
+              "18": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.7108611186410048
+              },
+              "21": {
+                "n": 70,
+                "accuracy": 0.7714285714285715,
+                "macro_f1": 0.7337398085785182
+              },
+              "24": {
+                "n": 70,
+                "accuracy": 0.7571428571428571,
+                "macro_f1": 0.7165969514356612
+              },
+              "27": {
+                "n": 70,
+                "accuracy": 0.7571428571428571,
+                "macro_f1": 0.7174543000858791
+              },
+              "30": {
+                "n": 70,
+                "accuracy": 0.7857142857142857,
+                "macro_f1": 0.7454227168652002
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6531942633637549,
+              "macro_f1": 0.6186528809034844
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7142857142857143,
+              "macro_f1": 0.6546236559139785
+            },
+            "n_contexts": 70
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/shipsear/seed44/eval.json",
+            "wjct": "outputs/seed44/streaming_official.json",
+            "robustness_ce": "outputs/wjct_robustness/shipsear/seed44/ce.json"
+          }
+        },
+        "45": {
+          "manifest_sha256": "3a6554da691cbdda0aceffff2a54b4dfd15007b32a996bcf0ce69a145e8e7b9e",
+          "split_counts": {
+            "train": 2525,
+            "val": 446,
+            "test": 767
+          },
+          "ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6623207301173403,
+              "macro_f1": 0.6583729861692442
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.6714285714285714,
+              "macro_f1": 0.6666666666666666
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7,
+              "macro_f1": 0.6829705778092874
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6636245110821382,
+              "macro_f1": 0.6382116085070754
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.6571428571428571,
+              "macro_f1": 0.6249859943977591
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7142857142857143,
+              "macro_f1": 0.6701912901912902
+            },
+            "trajectory": {
+              "3": {
+                "n": 70,
+                "accuracy": 0.6571428571428571,
+                "macro_f1": 0.6249859943977591
+              },
+              "6": {
+                "n": 70,
+                "accuracy": 0.6571428571428571,
+                "macro_f1": 0.617609548323834
+              },
+              "9": {
+                "n": 70,
+                "accuracy": 0.6428571428571429,
+                "macro_f1": 0.6160448179271709
+              },
+              "12": {
+                "n": 70,
+                "accuracy": 0.6857142857142857,
+                "macro_f1": 0.6430792436140296
+              },
+              "15": {
+                "n": 70,
+                "accuracy": 0.7,
+                "macro_f1": 0.66386871729824
+              },
+              "18": {
+                "n": 70,
+                "accuracy": 0.7,
+                "macro_f1": 0.6666479925303456
+              },
+              "21": {
+                "n": 70,
+                "accuracy": 0.6857142857142857,
+                "macro_f1": 0.6333333333333333
+              },
+              "24": {
+                "n": 70,
+                "accuracy": 0.7,
+                "macro_f1": 0.6619093694565392
+              },
+              "27": {
+                "n": 70,
+                "accuracy": 0.7142857142857143,
+                "macro_f1": 0.6701912901912902
+              },
+              "30": {
+                "n": 70,
+                "accuracy": 0.7142857142857143,
+                "macro_f1": 0.6701912901912902
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6857887874837028,
+              "macro_f1": 0.6700532295198538
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7428571428571429,
+              "macro_f1": 0.7029918740263568
+            },
+            "n_contexts": 70
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/shipsear/seed45/eval.json",
+            "wjct": "outputs/seed45/streaming_official.json",
+            "robustness_ce": "outputs/wjct_robustness/shipsear/seed45/ce.json"
+          }
+        },
+        "46": {
+          "manifest_sha256": "63f45fae04af1bb690546938393620532f2a5813453137f20f86487629c053f9",
+          "split_counts": {
+            "train": 2525,
+            "val": 446,
+            "test": 767
+          },
+          "ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6675358539765319,
+              "macro_f1": 0.6391825496953638
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.6428571428571429,
+              "macro_f1": 0.594656002751978
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7285714285714285,
+              "macro_f1": 0.6715375495750161
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6949152542372882,
+              "macro_f1": 0.6754165745983401
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.6714285714285714,
+              "macro_f1": 0.6387878787878788
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7285714285714285,
+              "macro_f1": 0.6830370826491515
+            },
+            "trajectory": {
+              "3": {
+                "n": 70,
+                "accuracy": 0.6714285714285714,
+                "macro_f1": 0.6387878787878788
+              },
+              "6": {
+                "n": 70,
+                "accuracy": 0.7,
+                "macro_f1": 0.653921568627451
+              },
+              "9": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.6898598691334363
+              },
+              "12": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.6989344328563345
+              },
+              "15": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.6999267399267399
+              },
+              "18": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.6999267399267399
+              },
+              "21": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.7029638225758915
+              },
+              "24": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.7029638225758915
+              },
+              "27": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.7029638225758915
+              },
+              "30": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.6830370826491515
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.666232073011734,
+              "macro_f1": 0.6450201768696265
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7142857142857143,
+              "macro_f1": 0.6563074623036673
+            },
+            "n_contexts": 70
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/shipsear/seed46/eval.json",
+            "wjct": "outputs/seed46/streaming_official.json",
+            "robustness_ce": "outputs/wjct_robustness/shipsear/seed46/ce.json"
+          }
+        },
+        "47": {
+          "manifest_sha256": "e51d27787e1bc074edc43b6f3122a8e3e53da94f9d171266f017738530757a69",
+          "split_counts": {
+            "train": 2525,
+            "val": 446,
+            "test": 767
+          },
+          "ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.666232073011734,
+              "macro_f1": 0.6544258538610271
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.6714285714285714,
+              "macro_f1": 0.6513173690528843
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7,
+              "macro_f1": 0.6646464646464646
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6844850065189049,
+              "macro_f1": 0.6659395665802166
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.6571428571428571,
+              "macro_f1": 0.6237908496732028
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7,
+              "macro_f1": 0.6640726817042607
+            },
+            "trajectory": {
+              "3": {
+                "n": 70,
+                "accuracy": 0.6571428571428571,
+                "macro_f1": 0.6237908496732028
+              },
+              "6": {
+                "n": 70,
+                "accuracy": 0.6857142857142857,
+                "macro_f1": 0.6578944911297853
+              },
+              "9": {
+                "n": 70,
+                "accuracy": 0.7,
+                "macro_f1": 0.6848978472507884
+              },
+              "12": {
+                "n": 70,
+                "accuracy": 0.6857142857142857,
+                "macro_f1": 0.6564981080151359
+              },
+              "15": {
+                "n": 70,
+                "accuracy": 0.6857142857142857,
+                "macro_f1": 0.6542368742368743
+              },
+              "18": {
+                "n": 70,
+                "accuracy": 0.6857142857142857,
+                "macro_f1": 0.6528883251413774
+              },
+              "21": {
+                "n": 70,
+                "accuracy": 0.6857142857142857,
+                "macro_f1": 0.6555704099821748
+              },
+              "24": {
+                "n": 70,
+                "accuracy": 0.6857142857142857,
+                "macro_f1": 0.6543650793650795
+              },
+              "27": {
+                "n": 70,
+                "accuracy": 0.7,
+                "macro_f1": 0.6640726817042607
+              },
+              "30": {
+                "n": 70,
+                "accuracy": 0.7,
+                "macro_f1": 0.6640726817042607
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6727509778357236,
+              "macro_f1": 0.6649328736042577
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7,
+              "macro_f1": 0.6700932940854767
+            },
+            "n_contexts": 70
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/shipsear/seed47/eval.json",
+            "wjct": "outputs/seed47/streaming_official.json",
+            "robustness_ce": "outputs/wjct_robustness/shipsear/seed47/ce.json"
+          }
+        },
+        "48": {
+          "manifest_sha256": "133f3b7c583a80d731df94bd779c3f0f28ee81f45a4a9dd83d4f3fa8412671c1",
+          "split_counts": {
+            "train": 2525,
+            "val": 446,
+            "test": 767
+          },
+          "ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.651890482398957,
+              "macro_f1": 0.6321053923398539
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.6428571428571429,
+              "macro_f1": 0.6302908855850033
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7285714285714285,
+              "macro_f1": 0.6974242424242425
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6675358539765319,
+              "macro_f1": 0.6402161773797148
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.6428571428571429,
+              "macro_f1": 0.6012210012210012
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7571428571428571,
+              "macro_f1": 0.7187731359069275
+            },
+            "trajectory": {
+              "3": {
+                "n": 70,
+                "accuracy": 0.6428571428571429,
+                "macro_f1": 0.6012210012210012
+              },
+              "6": {
+                "n": 70,
+                "accuracy": 0.6714285714285714,
+                "macro_f1": 0.6302933127273898
+              },
+              "9": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.6970012321868639
+              },
+              "12": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.6942443024229922
+              },
+              "15": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.7100768049155146
+              },
+              "18": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.6942443024229922
+              },
+              "21": {
+                "n": 70,
+                "accuracy": 0.7571428571428571,
+                "macro_f1": 0.7187731359069275
+              },
+              "24": {
+                "n": 70,
+                "accuracy": 0.7571428571428571,
+                "macro_f1": 0.7187731359069275
+              },
+              "27": {
+                "n": 70,
+                "accuracy": 0.7571428571428571,
+                "macro_f1": 0.7187731359069275
+              },
+              "30": {
+                "n": 70,
+                "accuracy": 0.7571428571428571,
+                "macro_f1": 0.7187731359069275
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.651890482398957,
+              "macro_f1": 0.6321053923398539
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7285714285714285,
+              "macro_f1": 0.6974242424242425
+            },
+            "n_contexts": 70
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/shipsear/seed48/eval.json",
+            "wjct": "outputs/seed48/streaming_official.json",
+            "robustness_ce": "outputs/wjct_robustness/shipsear/seed48/ce.json"
+          }
+        },
+        "49": {
+          "manifest_sha256": "997cbdf4fb816aff8239494a729fe2ec4550340c69d49d400846d9ba8378678b",
+          "split_counts": {
+            "train": 2525,
+            "val": 446,
+            "test": 767
+          },
+          "ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6610169491525424,
+              "macro_f1": 0.6332362652523724
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.6285714285714286,
+              "macro_f1": 0.6173853923853925
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7285714285714285,
+              "macro_f1": 0.6771193115196568
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6883963494132985,
+              "macro_f1": 0.6697735561060869
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.6714285714285714,
+              "macro_f1": 0.644572192513369
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7285714285714285,
+              "macro_f1": 0.6772522195473016
+            },
+            "trajectory": {
+              "3": {
+                "n": 70,
+                "accuracy": 0.6714285714285714,
+                "macro_f1": 0.644572192513369
+              },
+              "6": {
+                "n": 70,
+                "accuracy": 0.7,
+                "macro_f1": 0.665079365079365
+              },
+              "9": {
+                "n": 70,
+                "accuracy": 0.7142857142857143,
+                "macro_f1": 0.6774412705190969
+              },
+              "12": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.6858105201370144
+              },
+              "15": {
+                "n": 70,
+                "accuracy": 0.7571428571428571,
+                "macro_f1": 0.7142375168690959
+              },
+              "18": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.6733910533910535
+              },
+              "21": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.6982778605729425
+              },
+              "24": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.6772522195473016
+              },
+              "27": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.6772522195473016
+              },
+              "30": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.6772522195473016
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6571056062581486,
+              "macro_f1": 0.6248862185423001
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7285714285714285,
+              "macro_f1": 0.6753060974113605
+            },
+            "n_contexts": 70
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/shipsear/seed49/eval.json",
+            "wjct": "outputs/seed49/streaming_official.json",
+            "robustness_ce": "outputs/wjct_robustness/shipsear/seed49/ce.json"
+          }
+        },
+        "50": {
+          "manifest_sha256": "a18d624932468faddfc02724c8217601d0db273df22e2d9a227989d26616120b",
+          "split_counts": {
+            "train": 2525,
+            "val": 446,
+            "test": 767
+          },
+          "ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6544980443285529,
+              "macro_f1": 0.6237567171364846
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.6142857142857143,
+              "macro_f1": 0.5787524962137965
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7142857142857143,
+              "macro_f1": 0.6750537634408602
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6714471968709257,
+              "macro_f1": 0.6548458665854117
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.6285714285714286,
+              "macro_f1": 0.5972315101479188
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7285714285714285,
+              "macro_f1": 0.686070791953145
+            },
+            "trajectory": {
+              "3": {
+                "n": 70,
+                "accuracy": 0.6285714285714286,
+                "macro_f1": 0.5972315101479188
+              },
+              "6": {
+                "n": 70,
+                "accuracy": 0.6428571428571429,
+                "macro_f1": 0.6160448179271709
+              },
+              "9": {
+                "n": 70,
+                "accuracy": 0.6857142857142857,
+                "macro_f1": 0.6575599128540306
+              },
+              "12": {
+                "n": 70,
+                "accuracy": 0.7,
+                "macro_f1": 0.6564794338788147
+              },
+              "15": {
+                "n": 70,
+                "accuracy": 0.6857142857142857,
+                "macro_f1": 0.6463495637489446
+              },
+              "18": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.6846749226006192
+              },
+              "21": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.6846749226006192
+              },
+              "24": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.6846749226006192
+              },
+              "27": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.686070791953145
+              },
+              "30": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.686070791953145
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6597131681877445,
+              "macro_f1": 0.6468412393378034
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.6714285714285714,
+              "macro_f1": 0.638888888888889
+            },
+            "n_contexts": 70
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/shipsear/seed50/eval.json",
+            "wjct": "outputs/seed50/streaming_official.json",
+            "robustness_ce": "outputs/wjct_robustness/shipsear/seed50/ce.json"
+          }
+        },
+        "51": {
+          "manifest_sha256": "f75cd98ff4e8b70c7ec0036d42a73c7679fe72ca310bc936906ca59a80227c78",
+          "split_counts": {
+            "train": 2525,
+            "val": 446,
+            "test": 767
+          },
+          "ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6688396349413298,
+              "macro_f1": 0.6551809754367204
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.6285714285714286,
+              "macro_f1": 0.6000980392156864
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7142857142857143,
+              "macro_f1": 0.6688640125184315
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.7014341590612777,
+              "macro_f1": 0.6765982346628954
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.6714285714285714,
+              "macro_f1": 0.6323652419365281
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7428571428571429,
+              "macro_f1": 0.7004427577482606
+            },
+            "trajectory": {
+              "3": {
+                "n": 70,
+                "accuracy": 0.6714285714285714,
+                "macro_f1": 0.6323652419365281
+              },
+              "6": {
+                "n": 70,
+                "accuracy": 0.7142857142857143,
+                "macro_f1": 0.6554510529753943
+              },
+              "9": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.6712903225806451
+              },
+              "12": {
+                "n": 70,
+                "accuracy": 0.7,
+                "macro_f1": 0.6582258064516129
+              },
+              "15": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.684041155683144
+              },
+              "18": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.699621095750128
+              },
+              "21": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.699621095750128
+              },
+              "24": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.6965509136847053
+              },
+              "27": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.7004427577482606
+              },
+              "30": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.7004427577482606
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 767,
+              "accuracy": 0.6688396349413298,
+              "macro_f1": 0.6551809754367204
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7142857142857143,
+              "macro_f1": 0.6688640125184315
+            },
+            "n_contexts": 70
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/shipsear/seed51/eval.json",
+            "wjct": "outputs/seed51/streaming_official.json",
+            "robustness_ce": "outputs/wjct_robustness/shipsear/seed51/ce.json"
+          }
+        }
+      }
+    },
+    "deepship": {
+      "profile": {
+        "sample_rate": 16000,
+        "clip_seconds": 3.0,
+        "n_fft": 4096,
+        "win_length": 4096,
+        "hop_length": 1024,
+        "n_mels": 128,
+        "power": 2.0,
+        "waveform_zscore": true,
+        "center": true,
+        "mel_scale": "htk",
+        "cache_dtype": "float32",
+        "batch_size": 256,
+        "lr": 0.0003,
+        "weight_decay": 0.0001,
+        "epochs": 60,
+        "early_stop_patience": 8,
+        "warmup_epochs": 5,
+        "min_lr_ratio": 0.05,
+        "grad_clip_norm": 5.0,
+        "label_smoothing": 0.0
+      },
+      "cbjs": {
+        "clips_per_context": 10,
+        "contexts_per_batch": 16,
+        "steps_per_epoch": 160,
+        "contiguous_context": true,
+        "recording_sampling": "proportional_to_valid_context_windows"
+      },
+      "model": {
+        "num_classes": 4,
+        "channels": [
+          20,
+          32,
+          48,
+          80
+        ],
+        "dropout": 0.2,
+        "moment_project_kernel": 5,
+        "variant": "tmsr_meanstd",
+        "max_total_params": 200000
+      },
+      "eps": 1e-06,
+      "source_name": "DeepShip_CausalContext_PaperSuite_V2_Standalone",
+      "seeds": {
+        "42": {
+          "manifest_sha256": "e703cba1cd53aaf7cf997b9cc1d26dedca8751e2d2cb779bea244834b8544f19",
+          "split_counts": {
+            "train": 38720,
+            "val": 4641,
+            "test": 9058
+          },
+          "ce": {
+            "all3": {
+              "n": 9058,
+              "accuracy": 0.6457275336718923,
+              "macro_f1": 0.6222731251868963
+            },
+            "n_contexts": 865,
+            "first": {
+              "n": 865,
+              "accuracy": 0.6254335260115607,
+              "macro_f1": 0.599737084067423
+            },
+            "last": {
+              "n": 865,
+              "accuracy": 0.6786127167630058,
+              "macro_f1": 0.6547058985062642
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 9058,
+              "accuracy": 0.6506955177743431,
+              "macro_f1": 0.609384615127347
+            },
+            "n_contexts": 865,
+            "first": {
+              "n": 865,
+              "accuracy": 0.6473988439306358,
+              "macro_f1": 0.6043451254668941
+            },
+            "last": {
+              "n": 865,
+              "accuracy": 0.6739884393063584,
+              "macro_f1": 0.6333918520949865
+            },
+            "trajectory": {
+              "3": {
+                "n": 865,
+                "accuracy": 0.6473988439306358,
+                "macro_f1": 0.6043451254668941
+              },
+              "6": {
+                "n": 865,
+                "accuracy": 0.6543352601156069,
+                "macro_f1": 0.607866603425457
+              },
+              "9": {
+                "n": 865,
+                "accuracy": 0.6554913294797687,
+                "macro_f1": 0.611761983408327
+              },
+              "12": {
+                "n": 865,
+                "accuracy": 0.6566473988439306,
+                "macro_f1": 0.6119923494971706
+              },
+              "15": {
+                "n": 865,
+                "accuracy": 0.6578034682080924,
+                "macro_f1": 0.6135854721227068
+              },
+              "18": {
+                "n": 865,
+                "accuracy": 0.6658959537572254,
+                "macro_f1": 0.623811413925706
+              },
+              "21": {
+                "n": 865,
+                "accuracy": 0.6705202312138728,
+                "macro_f1": 0.6285946884952671
+              },
+              "24": {
+                "n": 865,
+                "accuracy": 0.6809248554913295,
+                "macro_f1": 0.6394778135698116
+              },
+              "27": {
+                "n": 865,
+                "accuracy": 0.6763005780346821,
+                "macro_f1": 0.6363580223218513
+              },
+              "30": {
+                "n": 865,
+                "accuracy": 0.6739884393063584,
+                "macro_f1": 0.6333918520949865
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 9058,
+              "accuracy": 0.6456171340251711,
+              "macro_f1": 0.6221549228978436
+            },
+            "last": {
+              "n": 865,
+              "accuracy": 0.6786127167630058,
+              "macro_f1": 0.6547058985062642
+            },
+            "n_contexts": 865
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/deepship/seed42/eval.json",
+            "wjct": "outputs/seed42/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/deepship/seed42/ce.json"
+          }
+        },
+        "43": {
+          "manifest_sha256": "397efdf392619b8b566592f791814e1e9b233dd86c5b644b151a41c7b28b0c09",
+          "split_counts": {
+            "train": 40891,
+            "val": 6668,
+            "test": 4860
+          },
+          "ce": {
+            "all3": {
+              "n": 4860,
+              "accuracy": 0.652880658436214,
+              "macro_f1": 0.5957544279153113
+            },
+            "n_contexts": 462,
+            "first": {
+              "n": 462,
+              "accuracy": 0.6385281385281385,
+              "macro_f1": 0.5810048921085921
+            },
+            "last": {
+              "n": 462,
+              "accuracy": 0.670995670995671,
+              "macro_f1": 0.6110604515058783
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 4860,
+              "accuracy": 0.5777777777777777,
+              "macro_f1": 0.5658037916034695
+            },
+            "n_contexts": 462,
+            "first": {
+              "n": 462,
+              "accuracy": 0.5692640692640693,
+              "macro_f1": 0.5560338843296113
+            },
+            "last": {
+              "n": 462,
+              "accuracy": 0.6190476190476191,
+              "macro_f1": 0.6110214741167121
+            },
+            "trajectory": {
+              "3": {
+                "n": 462,
+                "accuracy": 0.5692640692640693,
+                "macro_f1": 0.5560338843296113
+              },
+              "6": {
+                "n": 462,
+                "accuracy": 0.5735930735930735,
+                "macro_f1": 0.5614277134394203
+              },
+              "9": {
+                "n": 462,
+                "accuracy": 0.5822510822510822,
+                "macro_f1": 0.5751207890070922
+              },
+              "12": {
+                "n": 462,
+                "accuracy": 0.5844155844155844,
+                "macro_f1": 0.5796726711439765
+              },
+              "15": {
+                "n": 462,
+                "accuracy": 0.5909090909090909,
+                "macro_f1": 0.5857169539076368
+              },
+              "18": {
+                "n": 462,
+                "accuracy": 0.5974025974025974,
+                "macro_f1": 0.5869353712081814
+              },
+              "21": {
+                "n": 462,
+                "accuracy": 0.5930735930735931,
+                "macro_f1": 0.5831488458374102
+              },
+              "24": {
+                "n": 462,
+                "accuracy": 0.5930735930735931,
+                "macro_f1": 0.5859225225905433
+              },
+              "27": {
+                "n": 462,
+                "accuracy": 0.6147186147186147,
+                "macro_f1": 0.6079149422970672
+              },
+              "30": {
+                "n": 462,
+                "accuracy": 0.6190476190476191,
+                "macro_f1": 0.6110214741167121
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 4860,
+              "accuracy": 0.6296296296296297,
+              "macro_f1": 0.557487801478606
+            },
+            "last": {
+              "n": 462,
+              "accuracy": 0.6536796536796536,
+              "macro_f1": 0.5799470034830116
+            },
+            "n_contexts": 462
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/deepship/seed43/eval.json",
+            "wjct": "outputs/seed43/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/deepship/seed43/ce.json"
+          }
+        },
+        "44": {
+          "manifest_sha256": "64b060c7098fda48714791816d1da20fa905b3637c90072e2f106e779dcd0044",
+          "split_counts": {
+            "train": 37359,
+            "val": 8413,
+            "test": 6647
+          },
+          "ce": {
+            "all3": {
+              "n": 6647,
+              "accuracy": 0.6717316082443208,
+              "macro_f1": 0.5939832954142263
+            },
+            "n_contexts": 621,
+            "first": {
+              "n": 621,
+              "accuracy": 0.6618357487922706,
+              "macro_f1": 0.5878767431324696
+            },
+            "last": {
+              "n": 621,
+              "accuracy": 0.7004830917874396,
+              "macro_f1": 0.6275107202987473
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 6647,
+              "accuracy": 0.655634120655935,
+              "macro_f1": 0.5793437769406088
+            },
+            "n_contexts": 621,
+            "first": {
+              "n": 621,
+              "accuracy": 0.642512077294686,
+              "macro_f1": 0.5675467303133945
+            },
+            "last": {
+              "n": 621,
+              "accuracy": 0.6827697262479872,
+              "macro_f1": 0.6099243822747787
+            },
+            "trajectory": {
+              "3": {
+                "n": 621,
+                "accuracy": 0.642512077294686,
+                "macro_f1": 0.5675467303133945
+              },
+              "6": {
+                "n": 621,
+                "accuracy": 0.6586151368760065,
+                "macro_f1": 0.586306122609395
+              },
+              "9": {
+                "n": 621,
+                "accuracy": 0.6682769726247987,
+                "macro_f1": 0.5968064761167226
+              },
+              "12": {
+                "n": 621,
+                "accuracy": 0.6650563607085346,
+                "macro_f1": 0.59218835487303
+              },
+              "15": {
+                "n": 621,
+                "accuracy": 0.6747181964573269,
+                "macro_f1": 0.6023447349175838
+              },
+              "18": {
+                "n": 621,
+                "accuracy": 0.6666666666666666,
+                "macro_f1": 0.5924742329562124
+              },
+              "21": {
+                "n": 621,
+                "accuracy": 0.6811594202898551,
+                "macro_f1": 0.6096036306234639
+              },
+              "24": {
+                "n": 621,
+                "accuracy": 0.6859903381642513,
+                "macro_f1": 0.6151502635110514
+              },
+              "27": {
+                "n": 621,
+                "accuracy": 0.6908212560386473,
+                "macro_f1": 0.6179295847653781
+              },
+              "30": {
+                "n": 621,
+                "accuracy": 0.6827697262479872,
+                "macro_f1": 0.6099243822747787
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 6647,
+              "accuracy": 0.6065894388445916,
+              "macro_f1": 0.5228007166252736
+            },
+            "last": {
+              "n": 621,
+              "accuracy": 0.6215780998389694,
+              "macro_f1": 0.5320736050182384
+            },
+            "n_contexts": 621
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/deepship/seed44/eval.json",
+            "wjct": "outputs/seed44/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/deepship/seed44/ce.json"
+          }
+        },
+        "45": {
+          "manifest_sha256": "a4326be2dde12c993f42b634f47984ae5e2b8870d3f4dd918d584d3c38b17b24",
+          "split_counts": {
+            "train": 34754,
+            "val": 9478,
+            "test": 8187
+          },
+          "ce": {
+            "all3": {
+              "n": 8187,
+              "accuracy": 0.7134481495053133,
+              "macro_f1": 0.6590016680743381
+            },
+            "n_contexts": 786,
+            "first": {
+              "n": 786,
+              "accuracy": 0.6946564885496184,
+              "macro_f1": 0.6357136160384982
+            },
+            "last": {
+              "n": 786,
+              "accuracy": 0.7735368956743003,
+              "macro_f1": 0.7198506358632901
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 8187,
+              "accuracy": 0.6974471723464029,
+              "macro_f1": 0.6387948345849471
+            },
+            "n_contexts": 786,
+            "first": {
+              "n": 786,
+              "accuracy": 0.6857506361323156,
+              "macro_f1": 0.6249757091753596
+            },
+            "last": {
+              "n": 786,
+              "accuracy": 0.7404580152671756,
+              "macro_f1": 0.6809055736011006
+            },
+            "trajectory": {
+              "3": {
+                "n": 786,
+                "accuracy": 0.6857506361323156,
+                "macro_f1": 0.6249757091753596
+              },
+              "6": {
+                "n": 786,
+                "accuracy": 0.6870229007633588,
+                "macro_f1": 0.6179681463981773
+              },
+              "9": {
+                "n": 786,
+                "accuracy": 0.7010178117048346,
+                "macro_f1": 0.6394104719175169
+              },
+              "12": {
+                "n": 786,
+                "accuracy": 0.7086513994910941,
+                "macro_f1": 0.6460168905411596
+              },
+              "15": {
+                "n": 786,
+                "accuracy": 0.72264631043257,
+                "macro_f1": 0.6581319739742574
+              },
+              "18": {
+                "n": 786,
+                "accuracy": 0.7315521628498728,
+                "macro_f1": 0.66549943318931
+              },
+              "21": {
+                "n": 786,
+                "accuracy": 0.7340966921119593,
+                "macro_f1": 0.6731958508706547
+              },
+              "24": {
+                "n": 786,
+                "accuracy": 0.732824427480916,
+                "macro_f1": 0.6719641972227794
+              },
+              "27": {
+                "n": 786,
+                "accuracy": 0.732824427480916,
+                "macro_f1": 0.6719370466805169
+              },
+              "30": {
+                "n": 786,
+                "accuracy": 0.7404580152671756,
+                "macro_f1": 0.6809055736011006
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 8187,
+              "accuracy": 0.6838890924636619,
+              "macro_f1": 0.6268834529164291
+            },
+            "last": {
+              "n": 786,
+              "accuracy": 0.7111959287531806,
+              "macro_f1": 0.6498346155450438
+            },
+            "n_contexts": 786
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/deepship/seed45/eval.json",
+            "wjct": "outputs/seed45/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/deepship/seed45/ce.json"
+          }
+        },
+        "46": {
+          "manifest_sha256": "b58174063a3c9d498ce3da4c2f35f774c47bcf1e0ac8edc4d9f67ed8c2eac598",
+          "split_counts": {
+            "train": 40403,
+            "val": 4298,
+            "test": 7718
+          },
+          "ce": {
+            "all3": {
+              "n": 7718,
+              "accuracy": 0.4979269240735942,
+              "macro_f1": 0.47266719589043216
+            },
+            "n_contexts": 734,
+            "first": {
+              "n": 734,
+              "accuracy": 0.48637602179836514,
+              "macro_f1": 0.45710248356930927
+            },
+            "last": {
+              "n": 734,
+              "accuracy": 0.5217983651226158,
+              "macro_f1": 0.4871821354890653
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 7718,
+              "accuracy": 0.6202384037315367,
+              "macro_f1": 0.5504754963053413
+            },
+            "n_contexts": 734,
+            "first": {
+              "n": 734,
+              "accuracy": 0.6253405994550408,
+              "macro_f1": 0.5486551749486697
+            },
+            "last": {
+              "n": 734,
+              "accuracy": 0.6294277929155313,
+              "macro_f1": 0.5478035678412888
+            },
+            "trajectory": {
+              "3": {
+                "n": 734,
+                "accuracy": 0.6253405994550408,
+                "macro_f1": 0.5486551749486697
+              },
+              "6": {
+                "n": 734,
+                "accuracy": 0.6280653950953679,
+                "macro_f1": 0.5498754499180031
+              },
+              "9": {
+                "n": 734,
+                "accuracy": 0.6267029972752044,
+                "macro_f1": 0.5429472062245565
+              },
+              "12": {
+                "n": 734,
+                "accuracy": 0.6198910081743869,
+                "macro_f1": 0.5364820576308582
+              },
+              "15": {
+                "n": 734,
+                "accuracy": 0.6212534059945504,
+                "macro_f1": 0.5399106952020302
+              },
+              "18": {
+                "n": 734,
+                "accuracy": 0.6198910081743869,
+                "macro_f1": 0.5364950044965016
+              },
+              "21": {
+                "n": 734,
+                "accuracy": 0.6226158038147139,
+                "macro_f1": 0.5407030673239033
+              },
+              "24": {
+                "n": 734,
+                "accuracy": 0.6171662125340599,
+                "macro_f1": 0.5346108058539865
+              },
+              "27": {
+                "n": 734,
+                "accuracy": 0.6212534059945504,
+                "macro_f1": 0.5398437294323597
+              },
+              "30": {
+                "n": 734,
+                "accuracy": 0.6294277929155313,
+                "macro_f1": 0.5478035678412888
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 7718,
+              "accuracy": 0.5649131899455817,
+              "macro_f1": 0.5176361558278123
+            },
+            "last": {
+              "n": 734,
+              "accuracy": 0.6008174386920981,
+              "macro_f1": 0.5464145922967507
+            },
+            "n_contexts": 734
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/deepship/seed46/eval.json",
+            "wjct": "outputs/seed46/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/deepship/seed46/ce.json"
+          }
+        },
+        "47": {
+          "manifest_sha256": "47471b127a4422152dd120ac0ab1405aa9673a16a9da2c2736c909af4e028d6a",
+          "split_counts": {
+            "train": 40622,
+            "val": 5601,
+            "test": 6196
+          },
+          "ce": {
+            "all3": {
+              "n": 6196,
+              "accuracy": 0.6936733376371853,
+              "macro_f1": 0.6500213161493594
+            },
+            "n_contexts": 592,
+            "first": {
+              "n": 592,
+              "accuracy": 0.7077702702702703,
+              "macro_f1": 0.6689028061175784
+            },
+            "last": {
+              "n": 592,
+              "accuracy": 0.7533783783783784,
+              "macro_f1": 0.7074380348228351
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 6196,
+              "accuracy": 0.68463524854745,
+              "macro_f1": 0.6527122256188777
+            },
+            "n_contexts": 592,
+            "first": {
+              "n": 592,
+              "accuracy": 0.6976351351351351,
+              "macro_f1": 0.6683503314526067
+            },
+            "last": {
+              "n": 592,
+              "accuracy": 0.7533783783783784,
+              "macro_f1": 0.7192173372891714
+            },
+            "trajectory": {
+              "3": {
+                "n": 592,
+                "accuracy": 0.6976351351351351,
+                "macro_f1": 0.6683503314526067
+              },
+              "6": {
+                "n": 592,
+                "accuracy": 0.7077702702702703,
+                "macro_f1": 0.6755886706794906
+              },
+              "9": {
+                "n": 592,
+                "accuracy": 0.7111486486486487,
+                "macro_f1": 0.683162207886649
+              },
+              "12": {
+                "n": 592,
+                "accuracy": 0.7162162162162162,
+                "macro_f1": 0.6846992103953087
+              },
+              "15": {
+                "n": 592,
+                "accuracy": 0.7246621621621622,
+                "macro_f1": 0.6963816432615701
+              },
+              "18": {
+                "n": 592,
+                "accuracy": 0.7280405405405406,
+                "macro_f1": 0.6972345872760091
+              },
+              "21": {
+                "n": 592,
+                "accuracy": 0.731418918918919,
+                "macro_f1": 0.6990225709942035
+              },
+              "24": {
+                "n": 592,
+                "accuracy": 0.7364864864864865,
+                "macro_f1": 0.7026094857588151
+              },
+              "27": {
+                "n": 592,
+                "accuracy": 0.7466216216216216,
+                "macro_f1": 0.713952213219106
+              },
+              "30": {
+                "n": 592,
+                "accuracy": 0.7533783783783784,
+                "macro_f1": 0.7192173372891714
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 6196,
+              "accuracy": 0.6634925758553906,
+              "macro_f1": 0.6226771751312641
+            },
+            "last": {
+              "n": 592,
+              "accuracy": 0.7246621621621622,
+              "macro_f1": 0.682671077617112
+            },
+            "n_contexts": 592
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/deepship/seed47/eval.json",
+            "wjct": "outputs/seed47/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/deepship/seed47/ce.json"
+          }
+        },
+        "48": {
+          "manifest_sha256": "abc837f1c3bd6fefe6fe672680080d3a09a8711df5eaa113a655e0e663cff0e1",
+          "split_counts": {
+            "train": 36341,
+            "val": 8559,
+            "test": 7519
+          },
+          "ce": {
+            "all3": {
+              "n": 7519,
+              "accuracy": 0.600611783481846,
+              "macro_f1": 0.573374039935731
+            },
+            "n_contexts": 709,
+            "first": {
+              "n": 709,
+              "accuracy": 0.61212976022567,
+              "macro_f1": 0.5870356331790927
+            },
+            "last": {
+              "n": 709,
+              "accuracy": 0.6614950634696756,
+              "macro_f1": 0.6314301955089848
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 7519,
+              "accuracy": 0.571485569889613,
+              "macro_f1": 0.5079715449089648
+            },
+            "n_contexts": 709,
+            "first": {
+              "n": 709,
+              "accuracy": 0.5641748942172073,
+              "macro_f1": 0.5025320147210537
+            },
+            "last": {
+              "n": 709,
+              "accuracy": 0.5980253878702397,
+              "macro_f1": 0.5283338704006479
+            },
+            "trajectory": {
+              "3": {
+                "n": 709,
+                "accuracy": 0.5641748942172073,
+                "macro_f1": 0.5025320147210537
+              },
+              "6": {
+                "n": 709,
+                "accuracy": 0.5782792665726375,
+                "macro_f1": 0.5133772569445592
+              },
+              "9": {
+                "n": 709,
+                "accuracy": 0.5839210155148096,
+                "macro_f1": 0.5179643393104039
+              },
+              "12": {
+                "n": 709,
+                "accuracy": 0.5853314527503526,
+                "macro_f1": 0.5196351894391696
+              },
+              "15": {
+                "n": 709,
+                "accuracy": 0.5881523272214386,
+                "macro_f1": 0.5225763971380667
+              },
+              "18": {
+                "n": 709,
+                "accuracy": 0.5937940761636107,
+                "macro_f1": 0.5254249892407787
+              },
+              "21": {
+                "n": 709,
+                "accuracy": 0.5881523272214386,
+                "macro_f1": 0.516163001097081
+              },
+              "24": {
+                "n": 709,
+                "accuracy": 0.5895627644569816,
+                "macro_f1": 0.5190333480679918
+              },
+              "27": {
+                "n": 709,
+                "accuracy": 0.5937940761636107,
+                "macro_f1": 0.5245132533153586
+              },
+              "30": {
+                "n": 709,
+                "accuracy": 0.5980253878702397,
+                "macro_f1": 0.5283338704006479
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 7519,
+              "accuracy": 0.600744779890943,
+              "macro_f1": 0.5734332644227724
+            },
+            "last": {
+              "n": 709,
+              "accuracy": 0.6614950634696756,
+              "macro_f1": 0.6314301955089848
+            },
+            "n_contexts": 709
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/deepship/seed48/eval.json",
+            "wjct": "outputs/seed48/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/deepship/seed48/ce.json"
+          }
+        },
+        "49": {
+          "manifest_sha256": "599c7040511f8911065e5051f82b6ff609f6045afda39420d49b764e39cb3bb5",
+          "split_counts": {
+            "train": 38914,
+            "val": 7060,
+            "test": 6445
+          },
+          "ce": {
+            "all3": {
+              "n": 6445,
+              "accuracy": 0.5335919317300233,
+              "macro_f1": 0.42239538811662525
+            },
+            "n_contexts": 613,
+            "first": {
+              "n": 613,
+              "accuracy": 0.5073409461663948,
+              "macro_f1": 0.40231454858376625
+            },
+            "last": {
+              "n": 613,
+              "accuracy": 0.5595432300163132,
+              "macro_f1": 0.43552080204916394
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 6445,
+              "accuracy": 0.5788983708301009,
+              "macro_f1": 0.4551362638250025
+            },
+            "n_contexts": 613,
+            "first": {
+              "n": 613,
+              "accuracy": 0.564437194127243,
+              "macro_f1": 0.4313113231489468
+            },
+            "last": {
+              "n": 613,
+              "accuracy": 0.6231647634584013,
+              "macro_f1": 0.48961003191362235
+            },
+            "trajectory": {
+              "3": {
+                "n": 613,
+                "accuracy": 0.564437194127243,
+                "macro_f1": 0.4313113231489468
+              },
+              "6": {
+                "n": 613,
+                "accuracy": 0.5791190864600326,
+                "macro_f1": 0.45173926206427145
+              },
+              "9": {
+                "n": 613,
+                "accuracy": 0.5970636215334421,
+                "macro_f1": 0.46465125155924614
+              },
+              "12": {
+                "n": 613,
+                "accuracy": 0.601957585644372,
+                "macro_f1": 0.4677084025881868
+              },
+              "15": {
+                "n": 613,
+                "accuracy": 0.6182707993474714,
+                "macro_f1": 0.48807748606239554
+              },
+              "18": {
+                "n": 613,
+                "accuracy": 0.6133768352365416,
+                "macro_f1": 0.48551273950397206
+              },
+              "21": {
+                "n": 613,
+                "accuracy": 0.6117455138662317,
+                "macro_f1": 0.4769215228598362
+              },
+              "24": {
+                "n": 613,
+                "accuracy": 0.6117455138662317,
+                "macro_f1": 0.4787710849575336
+              },
+              "27": {
+                "n": 613,
+                "accuracy": 0.6231647634584013,
+                "macro_f1": 0.4873909027166743
+              },
+              "30": {
+                "n": 613,
+                "accuracy": 0.6231647634584013,
+                "macro_f1": 0.48961003191362235
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 6445,
+              "accuracy": 0.5658650116369278,
+              "macro_f1": 0.45172057292831785
+            },
+            "last": {
+              "n": 613,
+              "accuracy": 0.6068515497553018,
+              "macro_f1": 0.4735200041948508
+            },
+            "n_contexts": 613
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/deepship/seed49/eval.json",
+            "wjct": "outputs/seed49/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/deepship/seed49/ce.json"
+          }
+        },
+        "50": {
+          "manifest_sha256": "83aa229f682d077dda6b3d50911cd81171cc10c67f4630ffb1b4dd2e24aedd61",
+          "split_counts": {
+            "train": 35564,
+            "val": 6982,
+            "test": 9873
+          },
+          "ce": {
+            "all3": {
+              "n": 9873,
+              "accuracy": 0.594854654107161,
+              "macro_f1": 0.5795678619213205
+            },
+            "n_contexts": 938,
+            "first": {
+              "n": 938,
+              "accuracy": 0.5948827292110874,
+              "macro_f1": 0.5724188458047211
+            },
+            "last": {
+              "n": 938,
+              "accuracy": 0.6247334754797441,
+              "macro_f1": 0.6119963936623128
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 9873,
+              "accuracy": 0.6537020155980958,
+              "macro_f1": 0.6293437387923148
+            },
+            "n_contexts": 938,
+            "first": {
+              "n": 938,
+              "accuracy": 0.6407249466950959,
+              "macro_f1": 0.6109346435510307
+            },
+            "last": {
+              "n": 938,
+              "accuracy": 0.6993603411513859,
+              "macro_f1": 0.676442317838418
+            },
+            "trajectory": {
+              "3": {
+                "n": 938,
+                "accuracy": 0.6407249466950959,
+                "macro_f1": 0.6109346435510307
+              },
+              "6": {
+                "n": 938,
+                "accuracy": 0.6545842217484008,
+                "macro_f1": 0.6221274886702642
+              },
+              "9": {
+                "n": 938,
+                "accuracy": 0.67590618336887,
+                "macro_f1": 0.6435681463487449
+              },
+              "12": {
+                "n": 938,
+                "accuracy": 0.6801705756929638,
+                "macro_f1": 0.6516855279651304
+              },
+              "15": {
+                "n": 938,
+                "accuracy": 0.6823027718550106,
+                "macro_f1": 0.6577789992200143
+              },
+              "18": {
+                "n": 938,
+                "accuracy": 0.6961620469083155,
+                "macro_f1": 0.6719059824688274
+              },
+              "21": {
+                "n": 938,
+                "accuracy": 0.6993603411513859,
+                "macro_f1": 0.6739572727267559
+              },
+              "24": {
+                "n": 938,
+                "accuracy": 0.6961620469083155,
+                "macro_f1": 0.6701800497492801
+              },
+              "27": {
+                "n": 938,
+                "accuracy": 0.6982942430703625,
+                "macro_f1": 0.6750361308413055
+              },
+              "30": {
+                "n": 938,
+                "accuracy": 0.6993603411513859,
+                "macro_f1": 0.676442317838418
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 9873,
+              "accuracy": 0.6167325027853743,
+              "macro_f1": 0.6008969910075808
+            },
+            "last": {
+              "n": 938,
+              "accuracy": 0.6460554371002132,
+              "macro_f1": 0.6335286731331612
+            },
+            "n_contexts": 938
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/deepship/seed50/eval.json",
+            "wjct": "outputs/seed50/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/deepship/seed50/ce.json"
+          }
+        },
+        "51": {
+          "manifest_sha256": "aa7a3f16d91727bd887a9f0adf4ba0b031e081cc22b7520ce6dfce3ae8029ce0",
+          "split_counts": {
+            "train": 37733,
+            "val": 8321,
+            "test": 6365
+          },
+          "ce": {
+            "all3": {
+              "n": 6365,
+              "accuracy": 0.5142183817753339,
+              "macro_f1": 0.49840848668946713
+            },
+            "n_contexts": 596,
+            "first": {
+              "n": 596,
+              "accuracy": 0.5302013422818792,
+              "macro_f1": 0.5170348754315708
+            },
+            "last": {
+              "n": 596,
+              "accuracy": 0.5436241610738255,
+              "macro_f1": 0.5292433047600758
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 6365,
+              "accuracy": 0.4765121759622938,
+              "macro_f1": 0.4759799615636887
+            },
+            "n_contexts": 596,
+            "first": {
+              "n": 596,
+              "accuracy": 0.4697986577181208,
+              "macro_f1": 0.47027730368866955
+            },
+            "last": {
+              "n": 596,
+              "accuracy": 0.5033557046979866,
+              "macro_f1": 0.5068932685804621
+            },
+            "trajectory": {
+              "3": {
+                "n": 596,
+                "accuracy": 0.4697986577181208,
+                "macro_f1": 0.47027730368866955
+              },
+              "6": {
+                "n": 596,
+                "accuracy": 0.47651006711409394,
+                "macro_f1": 0.47428165068546835
+              },
+              "9": {
+                "n": 596,
+                "accuracy": 0.4899328859060403,
+                "macro_f1": 0.4888448923518043
+              },
+              "12": {
+                "n": 596,
+                "accuracy": 0.4983221476510067,
+                "macro_f1": 0.49385282753861615
+              },
+              "15": {
+                "n": 596,
+                "accuracy": 0.4983221476510067,
+                "macro_f1": 0.49556351171149154
+              },
+              "18": {
+                "n": 596,
+                "accuracy": 0.5016778523489933,
+                "macro_f1": 0.5005900557908806
+              },
+              "21": {
+                "n": 596,
+                "accuracy": 0.48825503355704697,
+                "macro_f1": 0.4854456174691237
+              },
+              "24": {
+                "n": 596,
+                "accuracy": 0.4966442953020134,
+                "macro_f1": 0.4982895394757205
+              },
+              "27": {
+                "n": 596,
+                "accuracy": 0.4966442953020134,
+                "macro_f1": 0.4997725104799082
+              },
+              "30": {
+                "n": 596,
+                "accuracy": 0.5033557046979866,
+                "macro_f1": 0.5068932685804621
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 6365,
+              "accuracy": 0.4919088766692852,
+              "macro_f1": 0.4864217364637964
+            },
+            "last": {
+              "n": 596,
+              "accuracy": 0.5184563758389261,
+              "macro_f1": 0.5142302278665916
+            },
+            "n_contexts": 596
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/deepship/seed51/eval.json",
+            "wjct": "outputs/seed51/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/deepship/seed51/ce.json"
+          }
+        }
+      }
+    },
+    "wolfset": {
+      "profile": {
+        "sample_rate": 16000,
+        "clip_seconds": 3.0,
+        "n_fft": 4096,
+        "win_length": 4096,
+        "hop_length": 1024,
+        "n_mels": 128,
+        "power": 2.0,
+        "waveform_zscore": true,
+        "center": true,
+        "mel_scale": "htk",
+        "cache_dtype": "float32",
+        "batch_size": 256,
+        "lr": 0.0003,
+        "weight_decay": 0.0001,
+        "epochs": 60,
+        "early_stop_patience": 8,
+        "warmup_epochs": 5,
+        "min_lr_ratio": 0.05,
+        "grad_clip_norm": 5.0,
+        "label_smoothing": 0.0
+      },
+      "cbjs": {
+        "clips_per_context": 10,
+        "contexts_per_batch": 16,
+        "steps_per_epoch": 120,
+        "contiguous_context": true,
+        "recording_sampling": "proportional_to_valid_context_windows"
+      },
+      "model": {
+        "num_classes": 4,
+        "channels": [
+          20,
+          32,
+          48,
+          80
+        ],
+        "dropout": 0.2,
+        "moment_project_kernel": 5,
+        "variant": "tmsr_meanstd",
+        "max_total_params": 200000
+      },
+      "eps": 1e-06,
+      "source_name": "Wolfset_CausalContext_PaperSuite_V1_Standalone",
+      "seeds": {
+        "42": {
+          "manifest_sha256": "d90bfd5a389323067f0b0e1e783d02b8431a11e52645ade98860673f4c6bb5de",
+          "split_counts": {
+            "train": 3200,
+            "val": 488,
+            "test": 529
+          },
+          "ce": {
+            "all3": {
+              "n": 529,
+              "accuracy": 0.8109640831758034,
+              "macro_f1": 0.7397877798699216
+            },
+            "n_contexts": 52,
+            "first": {
+              "n": 52,
+              "accuracy": 0.8461538461538461,
+              "macro_f1": 0.7916666666666666
+            },
+            "last": {
+              "n": 52,
+              "accuracy": 0.8269230769230769,
+              "macro_f1": 0.7784749034749034
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 529,
+              "accuracy": 0.9300567107750473,
+              "macro_f1": 0.9012271400329004
+            },
+            "n_contexts": 52,
+            "first": {
+              "n": 52,
+              "accuracy": 0.9423076923076923,
+              "macro_f1": 0.9193961952026468
+            },
+            "last": {
+              "n": 52,
+              "accuracy": 0.9615384615384616,
+              "macro_f1": 0.9333333333333333
+            },
+            "trajectory": {
+              "3": {
+                "n": 52,
+                "accuracy": 0.9423076923076923,
+                "macro_f1": 0.9193961952026468
+              },
+              "6": {
+                "n": 52,
+                "accuracy": 0.9230769230769231,
+                "macro_f1": 0.8790064102564102
+              },
+              "9": {
+                "n": 52,
+                "accuracy": 0.9423076923076923,
+                "macro_f1": 0.9193961952026468
+              },
+              "12": {
+                "n": 52,
+                "accuracy": 0.9423076923076923,
+                "macro_f1": 0.9193961952026468
+              },
+              "15": {
+                "n": 52,
+                "accuracy": 0.9615384615384616,
+                "macro_f1": 0.9333333333333333
+              },
+              "18": {
+                "n": 52,
+                "accuracy": 0.9615384615384616,
+                "macro_f1": 0.9333333333333333
+              },
+              "21": {
+                "n": 52,
+                "accuracy": 0.9615384615384616,
+                "macro_f1": 0.9333333333333333
+              },
+              "24": {
+                "n": 52,
+                "accuracy": 0.9615384615384616,
+                "macro_f1": 0.9333333333333333
+              },
+              "27": {
+                "n": 52,
+                "accuracy": 0.9615384615384616,
+                "macro_f1": 0.9333333333333333
+              },
+              "30": {
+                "n": 52,
+                "accuracy": 0.9615384615384616,
+                "macro_f1": 0.9333333333333333
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 529,
+              "accuracy": 0.8109640831758034,
+              "macro_f1": 0.7397877798699216
+            },
+            "last": {
+              "n": 52,
+              "accuracy": 0.8269230769230769,
+              "macro_f1": 0.7784749034749034
+            },
+            "n_contexts": 52
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/wolfset/seed42/eval.json",
+            "wjct": "outputs/seed42/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/wolfset/seed42/ce.json"
+          }
+        },
+        "43": {
+          "manifest_sha256": "aff1feea3d2809bdc9abc6c4e629c1dca93fb07b7e284312d60363d5c31e366b",
+          "split_counts": {
+            "train": 3145,
+            "val": 489,
+            "test": 583
+          },
+          "ce": {
+            "all3": {
+              "n": 583,
+              "accuracy": 0.967409948542024,
+              "macro_f1": 0.9684966638206369
+            },
+            "n_contexts": 58,
+            "first": {
+              "n": 58,
+              "accuracy": 0.9655172413793104,
+              "macro_f1": 0.9668421052631578
+            },
+            "last": {
+              "n": 58,
+              "accuracy": 1.0,
+              "macro_f1": 1.0
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 583,
+              "accuracy": 0.9811320754716981,
+              "macro_f1": 0.9817472103609874
+            },
+            "n_contexts": 58,
+            "first": {
+              "n": 58,
+              "accuracy": 0.9827586206896551,
+              "macro_f1": 0.9835897435897436
+            },
+            "last": {
+              "n": 58,
+              "accuracy": 1.0,
+              "macro_f1": 1.0
+            },
+            "trajectory": {
+              "3": {
+                "n": 58,
+                "accuracy": 0.9827586206896551,
+                "macro_f1": 0.9835897435897436
+              },
+              "6": {
+                "n": 58,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "9": {
+                "n": 58,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "12": {
+                "n": 58,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "15": {
+                "n": 58,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "18": {
+                "n": 58,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "21": {
+                "n": 58,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "24": {
+                "n": 58,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "27": {
+                "n": 58,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "30": {
+                "n": 58,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 583,
+              "accuracy": 0.9725557461406518,
+              "macro_f1": 0.9735802107728337
+            },
+            "last": {
+              "n": 58,
+              "accuracy": 1.0,
+              "macro_f1": 1.0
+            },
+            "n_contexts": 58
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/wolfset/seed43/eval.json",
+            "wjct": "outputs/seed43/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/wolfset/seed43/ce.json"
+          }
+        },
+        "44": {
+          "manifest_sha256": "b9d64cfcebf7b67ece95b5f2fdbf3bd1b081381d4185bdc97b69b6fe86e62ef8",
+          "split_counts": {
+            "train": 3179,
+            "val": 598,
+            "test": 440
+          },
+          "ce": {
+            "all3": {
+              "n": 440,
+              "accuracy": 0.9977272727272727,
+              "macro_f1": 0.9982142629370272
+            },
+            "n_contexts": 44,
+            "first": {
+              "n": 44,
+              "accuracy": 1.0,
+              "macro_f1": 1.0
+            },
+            "last": {
+              "n": 44,
+              "accuracy": 1.0,
+              "macro_f1": 1.0
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 440,
+              "accuracy": 0.9977272727272727,
+              "macro_f1": 0.9982142629370272
+            },
+            "n_contexts": 44,
+            "first": {
+              "n": 44,
+              "accuracy": 1.0,
+              "macro_f1": 1.0
+            },
+            "last": {
+              "n": 44,
+              "accuracy": 1.0,
+              "macro_f1": 1.0
+            },
+            "trajectory": {
+              "3": {
+                "n": 44,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "6": {
+                "n": 44,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "9": {
+                "n": 44,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "12": {
+                "n": 44,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "15": {
+                "n": 44,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "18": {
+                "n": 44,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "21": {
+                "n": 44,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "24": {
+                "n": 44,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "27": {
+                "n": 44,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "30": {
+                "n": 44,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 440,
+              "accuracy": 0.9931818181818182,
+              "macro_f1": 0.9946422420941179
+            },
+            "last": {
+              "n": 44,
+              "accuracy": 1.0,
+              "macro_f1": 1.0
+            },
+            "n_contexts": 44
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/wolfset/seed44/eval.json",
+            "wjct": "outputs/seed44/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/wolfset/seed44/ce.json"
+          }
+        },
+        "45": {
+          "manifest_sha256": "f74f7f5f5174beae0f43393a9ff62fc665dc4f506af9586fb237570baf285c97",
+          "split_counts": {
+            "train": 2768,
+            "val": 746,
+            "test": 703
+          },
+          "ce": {
+            "all3": {
+              "n": 703,
+              "accuracy": 0.7681365576102418,
+              "macro_f1": 0.719126492934347
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.8142857142857143,
+              "macro_f1": 0.7740618870383078
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.8,
+              "macro_f1": 0.7419082125603864
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 703,
+              "accuracy": 0.7112375533428165,
+              "macro_f1": 0.6497371524999925
+            },
+            "n_contexts": 70,
+            "first": {
+              "n": 70,
+              "accuracy": 0.7428571428571429,
+              "macro_f1": 0.6938516395038135
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7285714285714285,
+              "macro_f1": 0.6662714543812105
+            },
+            "trajectory": {
+              "3": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.6938516395038135
+              },
+              "6": {
+                "n": 70,
+                "accuracy": 0.7571428571428571,
+                "macro_f1": 0.7140966965909759
+              },
+              "9": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.6891951566951567
+              },
+              "12": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.6684523809523809
+              },
+              "15": {
+                "n": 70,
+                "accuracy": 0.7857142857142857,
+                "macro_f1": 0.7454204674732149
+              },
+              "18": {
+                "n": 70,
+                "accuracy": 0.7571428571428571,
+                "macro_f1": 0.7063746438746439
+              },
+              "21": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.6867592592592593
+              },
+              "24": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.6662714543812105
+              },
+              "27": {
+                "n": 70,
+                "accuracy": 0.7428571428571429,
+                "macro_f1": 0.6765109890109889
+              },
+              "30": {
+                "n": 70,
+                "accuracy": 0.7285714285714285,
+                "macro_f1": 0.6662714543812105
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 703,
+              "accuracy": 0.7396870554765291,
+              "macro_f1": 0.7008231147242723
+            },
+            "last": {
+              "n": 70,
+              "accuracy": 0.7571428571428571,
+              "macro_f1": 0.718999980441628
+            },
+            "n_contexts": 70
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/wolfset/seed45/eval.json",
+            "wjct": "outputs/seed45/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/wolfset/seed45/ce.json"
+          }
+        },
+        "46": {
+          "manifest_sha256": "7acb116f6debba16e7f25a54151a286db360ba2f3e112f0f713d19c6206b7479",
+          "split_counts": {
+            "train": 2868,
+            "val": 769,
+            "test": 580
+          },
+          "ce": {
+            "all3": {
+              "n": 580,
+              "accuracy": 0.6775862068965517,
+              "macro_f1": 0.6014165532198514
+            },
+            "n_contexts": 58,
+            "first": {
+              "n": 58,
+              "accuracy": 0.6551724137931034,
+              "macro_f1": 0.5938581919916068
+            },
+            "last": {
+              "n": 58,
+              "accuracy": 0.7241379310344828,
+              "macro_f1": 0.638095238095238
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 580,
+              "accuracy": 0.8103448275862069,
+              "macro_f1": 0.7510843328161834
+            },
+            "n_contexts": 58,
+            "first": {
+              "n": 58,
+              "accuracy": 0.7931034482758621,
+              "macro_f1": 0.7445054945054945
+            },
+            "last": {
+              "n": 58,
+              "accuracy": 0.8275862068965517,
+              "macro_f1": 0.7751322751322751
+            },
+            "trajectory": {
+              "3": {
+                "n": 58,
+                "accuracy": 0.7931034482758621,
+                "macro_f1": 0.7445054945054945
+              },
+              "6": {
+                "n": 58,
+                "accuracy": 0.8103448275862069,
+                "macro_f1": 0.7595417789757413
+              },
+              "9": {
+                "n": 58,
+                "accuracy": 0.8275862068965517,
+                "macro_f1": 0.7751322751322751
+              },
+              "12": {
+                "n": 58,
+                "accuracy": 0.8103448275862069,
+                "macro_f1": 0.7595417789757413
+              },
+              "15": {
+                "n": 58,
+                "accuracy": 0.8103448275862069,
+                "macro_f1": 0.7595417789757413
+              },
+              "18": {
+                "n": 58,
+                "accuracy": 0.8275862068965517,
+                "macro_f1": 0.7751322751322751
+              },
+              "21": {
+                "n": 58,
+                "accuracy": 0.8275862068965517,
+                "macro_f1": 0.7751322751322751
+              },
+              "24": {
+                "n": 58,
+                "accuracy": 0.8275862068965517,
+                "macro_f1": 0.7751322751322751
+              },
+              "27": {
+                "n": 58,
+                "accuracy": 0.8275862068965517,
+                "macro_f1": 0.7751322751322751
+              },
+              "30": {
+                "n": 58,
+                "accuracy": 0.8275862068965517,
+                "macro_f1": 0.7751322751322751
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 580,
+              "accuracy": 0.6982758620689655,
+              "macro_f1": 0.6236133615331889
+            },
+            "last": {
+              "n": 58,
+              "accuracy": 0.7241379310344828,
+              "macro_f1": 0.638095238095238
+            },
+            "n_contexts": 58
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/wolfset/seed46/eval.json",
+            "wjct": "outputs/seed46/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/wolfset/seed46/ce.json"
+          }
+        },
+        "47": {
+          "manifest_sha256": "9c65053095f6675c58bf603edeccda87680c68bec839dbf34139f71faa5cf971",
+          "split_counts": {
+            "train": 3155,
+            "val": 583,
+            "test": 479
+          },
+          "ce": {
+            "all3": {
+              "n": 479,
+              "accuracy": 0.791231732776618,
+              "macro_f1": 0.7324583243655748
+            },
+            "n_contexts": 47,
+            "first": {
+              "n": 47,
+              "accuracy": 0.8085106382978723,
+              "macro_f1": 0.7510233918128655
+            },
+            "last": {
+              "n": 47,
+              "accuracy": 0.8085106382978723,
+              "macro_f1": 0.7472536840823285
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 479,
+              "accuracy": 0.7202505219206681,
+              "macro_f1": 0.6601176012139358
+            },
+            "n_contexts": 47,
+            "first": {
+              "n": 47,
+              "accuracy": 0.7659574468085106,
+              "macro_f1": 0.7084118495883202
+            },
+            "last": {
+              "n": 47,
+              "accuracy": 0.7659574468085106,
+              "macro_f1": 0.712040651500875
+            },
+            "trajectory": {
+              "3": {
+                "n": 47,
+                "accuracy": 0.7659574468085106,
+                "macro_f1": 0.7084118495883202
+              },
+              "6": {
+                "n": 47,
+                "accuracy": 0.7872340425531915,
+                "macro_f1": 0.7370915032679739
+              },
+              "9": {
+                "n": 47,
+                "accuracy": 0.7872340425531915,
+                "macro_f1": 0.7370915032679739
+              },
+              "12": {
+                "n": 47,
+                "accuracy": 0.8085106382978723,
+                "macro_f1": 0.7605042016806722
+              },
+              "15": {
+                "n": 47,
+                "accuracy": 0.7872340425531915,
+                "macro_f1": 0.7370915032679739
+              },
+              "18": {
+                "n": 47,
+                "accuracy": 0.7659574468085106,
+                "macro_f1": 0.7084118495883202
+              },
+              "21": {
+                "n": 47,
+                "accuracy": 0.7872340425531915,
+                "macro_f1": 0.7370915032679739
+              },
+              "24": {
+                "n": 47,
+                "accuracy": 0.7659574468085106,
+                "macro_f1": 0.7084118495883202
+              },
+              "27": {
+                "n": 47,
+                "accuracy": 0.7659574468085106,
+                "macro_f1": 0.712040651500875
+              },
+              "30": {
+                "n": 47,
+                "accuracy": 0.7659574468085106,
+                "macro_f1": 0.712040651500875
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 479,
+              "accuracy": 0.7745302713987474,
+              "macro_f1": 0.7139615436638094
+            },
+            "last": {
+              "n": 47,
+              "accuracy": 0.8085106382978723,
+              "macro_f1": 0.7590502208788654
+            },
+            "n_contexts": 47
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/wolfset/seed47/eval.json",
+            "wjct": "outputs/seed47/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/wolfset/seed47/ce.json"
+          }
+        },
+        "48": {
+          "manifest_sha256": "f2d44abeaaacb700691cff2e70f050d21446f3721e62336b0fcad83a4080b290",
+          "split_counts": {
+            "train": 3041,
+            "val": 677,
+            "test": 499
+          },
+          "ce": {
+            "all3": {
+              "n": 499,
+              "accuracy": 0.8677354709418837,
+              "macro_f1": 0.8955530938439626
+            },
+            "n_contexts": 49,
+            "first": {
+              "n": 49,
+              "accuracy": 0.8979591836734694,
+              "macro_f1": 0.917948717948718
+            },
+            "last": {
+              "n": 49,
+              "accuracy": 0.8367346938775511,
+              "macro_f1": 0.875
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 499,
+              "accuracy": 1.0,
+              "macro_f1": 1.0
+            },
+            "n_contexts": 49,
+            "first": {
+              "n": 49,
+              "accuracy": 1.0,
+              "macro_f1": 1.0
+            },
+            "last": {
+              "n": 49,
+              "accuracy": 1.0,
+              "macro_f1": 1.0
+            },
+            "trajectory": {
+              "3": {
+                "n": 49,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "6": {
+                "n": 49,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "9": {
+                "n": 49,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "12": {
+                "n": 49,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "15": {
+                "n": 49,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "18": {
+                "n": 49,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "21": {
+                "n": 49,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "24": {
+                "n": 49,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "27": {
+                "n": 49,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              },
+              "30": {
+                "n": 49,
+                "accuracy": 1.0,
+                "macro_f1": 1.0
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 499,
+              "accuracy": 0.8677354709418837,
+              "macro_f1": 0.8955530938439626
+            },
+            "last": {
+              "n": 49,
+              "accuracy": 0.8367346938775511,
+              "macro_f1": 0.875
+            },
+            "n_contexts": 49
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/wolfset/seed48/eval.json",
+            "wjct": "outputs/seed48/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/wolfset/seed48/ce.json"
+          }
+        },
+        "49": {
+          "manifest_sha256": "7d2bca0b5f00bcffe030527b64648566a1c03c49d5974a26f30863687487faec",
+          "split_counts": {
+            "train": 3237,
+            "val": 561,
+            "test": 419
+          },
+          "ce": {
+            "all3": {
+              "n": 419,
+              "accuracy": 0.7326968973747017,
+              "macro_f1": 0.6960500236153147
+            },
+            "n_contexts": 41,
+            "first": {
+              "n": 41,
+              "accuracy": 0.7073170731707317,
+              "macro_f1": 0.6773657289002557
+            },
+            "last": {
+              "n": 41,
+              "accuracy": 0.7317073170731707,
+              "macro_f1": 0.7055047037884566
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 419,
+              "accuracy": 0.6945107398568019,
+              "macro_f1": 0.6718409900666926
+            },
+            "n_contexts": 41,
+            "first": {
+              "n": 41,
+              "accuracy": 0.6829268292682927,
+              "macro_f1": 0.6706349206349206
+            },
+            "last": {
+              "n": 41,
+              "accuracy": 0.7317073170731707,
+              "macro_f1": 0.7055047037884566
+            },
+            "trajectory": {
+              "3": {
+                "n": 41,
+                "accuracy": 0.6829268292682927,
+                "macro_f1": 0.6706349206349206
+              },
+              "6": {
+                "n": 41,
+                "accuracy": 0.7073170731707317,
+                "macro_f1": 0.6883838383838383
+              },
+              "9": {
+                "n": 41,
+                "accuracy": 0.7317073170731707,
+                "macro_f1": 0.7055047037884566
+              },
+              "12": {
+                "n": 41,
+                "accuracy": 0.7317073170731707,
+                "macro_f1": 0.7055047037884566
+              },
+              "15": {
+                "n": 41,
+                "accuracy": 0.7317073170731707,
+                "macro_f1": 0.7055047037884566
+              },
+              "18": {
+                "n": 41,
+                "accuracy": 0.7317073170731707,
+                "macro_f1": 0.7055047037884566
+              },
+              "21": {
+                "n": 41,
+                "accuracy": 0.7317073170731707,
+                "macro_f1": 0.7055047037884566
+              },
+              "24": {
+                "n": 41,
+                "accuracy": 0.7317073170731707,
+                "macro_f1": 0.7055047037884566
+              },
+              "27": {
+                "n": 41,
+                "accuracy": 0.7317073170731707,
+                "macro_f1": 0.7055047037884566
+              },
+              "30": {
+                "n": 41,
+                "accuracy": 0.7317073170731707,
+                "macro_f1": 0.7055047037884566
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 419,
+              "accuracy": 0.7279236276849642,
+              "macro_f1": 0.7003980592829091
+            },
+            "last": {
+              "n": 41,
+              "accuracy": 0.7560975609756098,
+              "macro_f1": 0.7317774936061381
+            },
+            "n_contexts": 41
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/wolfset/seed49/eval.json",
+            "wjct": "outputs/seed49/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/wolfset/seed49/ce.json"
+          }
+        },
+        "50": {
+          "manifest_sha256": "d14e936a55079e42df64e5e282cd112664e8e893043e1d6cd1cb93c15ba12d7c",
+          "split_counts": {
+            "train": 3102,
+            "val": 776,
+            "test": 339
+          },
+          "ce": {
+            "all3": {
+              "n": 339,
+              "accuracy": 0.5693215339233039,
+              "macro_f1": 0.5770163449276209
+            },
+            "n_contexts": 33,
+            "first": {
+              "n": 33,
+              "accuracy": 0.5757575757575758,
+              "macro_f1": 0.5950396825396825
+            },
+            "last": {
+              "n": 33,
+              "accuracy": 0.5454545454545454,
+              "macro_f1": 0.5611111111111111
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 339,
+              "accuracy": 0.6017699115044248,
+              "macro_f1": 0.6285917012908123
+            },
+            "n_contexts": 33,
+            "first": {
+              "n": 33,
+              "accuracy": 0.6363636363636364,
+              "macro_f1": 0.7061507936507936
+            },
+            "last": {
+              "n": 33,
+              "accuracy": 0.5757575757575758,
+              "macro_f1": 0.5931372549019608
+            },
+            "trajectory": {
+              "3": {
+                "n": 33,
+                "accuracy": 0.6363636363636364,
+                "macro_f1": 0.7061507936507936
+              },
+              "6": {
+                "n": 33,
+                "accuracy": 0.6060606060606061,
+                "macro_f1": 0.6547619047619048
+              },
+              "9": {
+                "n": 33,
+                "accuracy": 0.5757575757575758,
+                "macro_f1": 0.6047619047619047
+              },
+              "12": {
+                "n": 33,
+                "accuracy": 0.5757575757575758,
+                "macro_f1": 0.6047619047619047
+              },
+              "15": {
+                "n": 33,
+                "accuracy": 0.5454545454545454,
+                "macro_f1": 0.5666666666666667
+              },
+              "18": {
+                "n": 33,
+                "accuracy": 0.5757575757575758,
+                "macro_f1": 0.6166666666666667
+              },
+              "21": {
+                "n": 33,
+                "accuracy": 0.5757575757575758,
+                "macro_f1": 0.6047619047619047
+              },
+              "24": {
+                "n": 33,
+                "accuracy": 0.5454545454545454,
+                "macro_f1": 0.5577922077922077
+              },
+              "27": {
+                "n": 33,
+                "accuracy": 0.5757575757575758,
+                "macro_f1": 0.5931372549019608
+              },
+              "30": {
+                "n": 33,
+                "accuracy": 0.5757575757575758,
+                "macro_f1": 0.5931372549019608
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 339,
+              "accuracy": 0.5929203539823009,
+              "macro_f1": 0.5918783609154196
+            },
+            "last": {
+              "n": 33,
+              "accuracy": 0.5757575757575758,
+              "macro_f1": 0.5930499325236167
+            },
+            "n_contexts": 33
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/wolfset/seed50/eval.json",
+            "wjct": "outputs/seed50/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/wolfset/seed50/ce.json"
+          }
+        },
+        "51": {
+          "manifest_sha256": "52da72f4630c912407dfcba62c4a16e20f4d9d177f917e969872d47ded8272c6",
+          "split_counts": {
+            "train": 2913,
+            "val": 744,
+            "test": 560
+          },
+          "ce": {
+            "all3": {
+              "n": 560,
+              "accuracy": 0.9125,
+              "macro_f1": 0.899248271790445
+            },
+            "n_contexts": 56,
+            "first": {
+              "n": 56,
+              "accuracy": 0.9285714285714286,
+              "macro_f1": 0.9186520376175549
+            },
+            "last": {
+              "n": 56,
+              "accuracy": 0.9285714285714286,
+              "macro_f1": 0.9147727272727273
+            },
+            "trajectory": null
+          },
+          "wjct": {
+            "all3": {
+              "n": 560,
+              "accuracy": 0.95,
+              "macro_f1": 0.9362644525535898
+            },
+            "n_contexts": 56,
+            "first": {
+              "n": 56,
+              "accuracy": 0.9821428571428571,
+              "macro_f1": 0.9754500818330606
+            },
+            "last": {
+              "n": 56,
+              "accuracy": 0.9642857142857143,
+              "macro_f1": 0.953416149068323
+            },
+            "trajectory": {
+              "3": {
+                "n": 56,
+                "accuracy": 0.9821428571428571,
+                "macro_f1": 0.9754500818330606
+              },
+              "6": {
+                "n": 56,
+                "accuracy": 0.9464285714285714,
+                "macro_f1": 0.9333333333333333
+              },
+              "9": {
+                "n": 56,
+                "accuracy": 0.9464285714285714,
+                "macro_f1": 0.9333333333333333
+              },
+              "12": {
+                "n": 56,
+                "accuracy": 0.9464285714285714,
+                "macro_f1": 0.9333333333333333
+              },
+              "15": {
+                "n": 56,
+                "accuracy": 0.9464285714285714,
+                "macro_f1": 0.9333333333333333
+              },
+              "18": {
+                "n": 56,
+                "accuracy": 0.9285714285714286,
+                "macro_f1": 0.9147727272727273
+              },
+              "21": {
+                "n": 56,
+                "accuracy": 0.9285714285714286,
+                "macro_f1": 0.9147727272727273
+              },
+              "24": {
+                "n": 56,
+                "accuracy": 0.9464285714285714,
+                "macro_f1": 0.9333333333333333
+              },
+              "27": {
+                "n": 56,
+                "accuracy": 0.9464285714285714,
+                "macro_f1": 0.9333333333333333
+              },
+              "30": {
+                "n": 56,
+                "accuracy": 0.9642857142857143,
+                "macro_f1": 0.953416149068323
+              }
+            }
+          },
+          "robustness_ce": {
+            "all3": {
+              "n": 560,
+              "accuracy": 0.9125,
+              "macro_f1": 0.899248271790445
+            },
+            "last": {
+              "n": 56,
+              "accuracy": 0.9285714285714286,
+              "macro_f1": 0.9147727272727273
+            },
+            "n_contexts": 56
+          },
+          "provenance": {
+            "ce": "outputs/ce_multiseed/wolfset/seed51/eval.json",
+            "wjct": "outputs/seed51/streaming_main.json",
+            "robustness_ce": "outputs/wjct_robustness/wolfset/seed51/ce.json"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "42": {
+      "context_full": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6571056062581486,
+          "macro_f1": 0.6357693716061616
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6571428571428571,
+          "macro_f1": 0.638384422594949
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7285714285714285,
+          "macro_f1": 0.6836283221422541
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.638384422594949
+          },
+          "6": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6293967663557009
+          },
+          "9": {
+            "accuracy": 0.6428571428571429,
+            "macro_f1": 0.6138849385908209
+          },
+          "12": {
+            "accuracy": 0.6285714285714286,
+            "macro_f1": 0.609049773755656
+          },
+          "15": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6452868305698495
+          },
+          "18": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6901371074745688
+          },
+          "21": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7005749668288368
+          },
+          "24": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7005749668288368
+          },
+          "27": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6896787423103212
+          },
+          "30": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6836283221422541
+          }
+        },
+        "best_epoch": 70,
+        "provenance": "outputs/component_ablation/seed42/context_full/eval.json"
+      },
+      "full_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6988265971316818,
+          "macro_f1": 0.6776616277609167
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6571428571428571,
+          "macro_f1": 0.6032819722650231
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7571428571428571,
+          "macro_f1": 0.7227956989247313
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6032819722650231
+          },
+          "6": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6865071770334928
+          },
+          "9": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6760050596711213
+          },
+          "12": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.686768534238823
+          },
+          "15": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6939149362239345
+          },
+          "18": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6939149362239345
+          },
+          "21": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7054986929689816
+          },
+          "24": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7227956989247313
+          },
+          "27": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7227956989247313
+          },
+          "30": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7227956989247313
+          }
+        },
+        "best_epoch": 51,
+        "provenance": "outputs/component_ablation/seed42/full_bag/eval.json"
+      },
+      "mean_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6675358539765319,
+          "macro_f1": 0.6508680868617883
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6571428571428571,
+          "macro_f1": 0.610016519428284
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7285714285714285,
+          "macro_f1": 0.6851904439936896
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.610016519428284
+          },
+          "6": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6826865142654617
+          },
+          "9": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6758073875031642
+          },
+          "12": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6844636065688698
+          },
+          "15": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.7128340003811702
+          },
+          "18": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6944100447196423
+          },
+          "21": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7166666666666666
+          },
+          "24": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7150034176349965
+          },
+          "27": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6758479532163741
+          },
+          "30": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6851904439936896
+          }
+        },
+        "best_epoch": 61,
+        "provenance": "outputs/component_ablation/seed42/mean_jk_bag/eval.json"
+      },
+      "worst_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6766623207301173,
+          "macro_f1": 0.6651817558334054
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.7,
+          "macro_f1": 0.6752380952380952
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7428571428571429,
+          "macro_f1": 0.7124095598798486
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6752380952380952
+          },
+          "6": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.7039960039960039
+          },
+          "9": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.7055547960811118
+          },
+          "12": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6783208020050125
+          },
+          "15": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6901299859819039
+          },
+          "18": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6901299859819039
+          },
+          "21": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.703229232010996
+          },
+          "24": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7124095598798486
+          },
+          "27": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7124095598798486
+          },
+          "30": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7124095598798486
+          }
+        },
+        "best_epoch": -1,
+        "provenance": "outputs/component_ablation/seed42/worst_jk_bag/eval.json"
+      }
+    },
+    "43": {
+      "context_full": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6805736636245111,
+          "macro_f1": 0.669489377732566
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6714285714285714,
+          "macro_f1": 0.6357772135967624
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.6857142857142857,
+          "macro_f1": 0.6484199134199133
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6357772135967624
+          },
+          "6": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6390383426097712
+          },
+          "9": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.696377698659308
+          },
+          "12": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6764035174186978
+          },
+          "15": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.698475073313783
+          },
+          "18": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6790350877192982
+          },
+          "21": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6771212121212121
+          },
+          "24": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6514069264069263
+          },
+          "27": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6484199134199133
+          },
+          "30": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6484199134199133
+          }
+        },
+        "best_epoch": 49,
+        "provenance": "outputs/component_ablation/seed43/context_full/eval.json"
+      },
+      "full_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6558018252933507,
+          "macro_f1": 0.6223977867697482
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6285714285714286,
+          "macro_f1": 0.5622368287996764
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7,
+          "macro_f1": 0.6683227021444627
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6285714285714286,
+            "macro_f1": 0.5622368287996764
+          },
+          "6": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.651507587434611
+          },
+          "9": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.651507587434611
+          },
+          "12": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.651507587434611
+          },
+          "15": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6802196190580945
+          },
+          "18": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6802196190580945
+          },
+          "21": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6407871821664926
+          },
+          "24": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6726053639846743
+          },
+          "27": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6845463120166007
+          },
+          "30": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6683227021444627
+          }
+        },
+        "best_epoch": 42,
+        "provenance": "outputs/component_ablation/seed43/full_bag/eval.json"
+      },
+      "mean_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6597131681877445,
+          "macro_f1": 0.6293797159174851
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6571428571428571,
+          "macro_f1": 0.6152380952380951
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7285714285714285,
+          "macro_f1": 0.7092757534862798
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6152380952380951
+          },
+          "6": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6586597794220299
+          },
+          "9": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.643295810146836
+          },
+          "12": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.7100072432275822
+          },
+          "15": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6844444444444444
+          },
+          "18": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.7100072432275822
+          },
+          "21": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.7009203822996926
+          },
+          "24": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.7107625798449878
+          },
+          "27": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.7107625798449878
+          },
+          "30": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.7092757534862798
+          }
+        },
+        "best_epoch": 42,
+        "provenance": "outputs/component_ablation/seed43/mean_jk_bag/eval.json"
+      },
+      "worst_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6505867014341591,
+          "macro_f1": 0.6211706165313194
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6428571428571429,
+          "macro_f1": 0.5967503854184961
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7,
+          "macro_f1": 0.684778614652763
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6428571428571429,
+            "macro_f1": 0.5967503854184961
+          },
+          "6": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6377090154152387
+          },
+          "9": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6405324915940438
+          },
+          "12": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6780813833802236
+          },
+          "15": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6963255619153985
+          },
+          "18": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.7100072432275822
+          },
+          "21": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.7039829188280387
+          },
+          "24": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6901843468086662
+          },
+          "27": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6877659680938369
+          },
+          "30": {
+            "accuracy": 0.7,
+            "macro_f1": 0.684778614652763
+          }
+        },
+        "best_epoch": -1,
+        "provenance": "outputs/component_ablation/seed43/worst_jk_bag/eval.json"
+      }
+    },
+    "44": {
+      "context_full": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6883963494132985,
+          "macro_f1": 0.668011993958353
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.7142857142857143,
+          "macro_f1": 0.6783355447442135
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7428571428571429,
+          "macro_f1": 0.7066666666666667
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6783355447442135
+          },
+          "6": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7244643781266171
+          },
+          "9": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7097406704617331
+          },
+          "12": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7097406704617331
+          },
+          "15": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7028137319789358
+          },
+          "18": {
+            "accuracy": 0.7714285714285715,
+            "macro_f1": 0.7323809523809525
+          },
+          "21": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7227118644067797
+          },
+          "24": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.6989344328563345
+          },
+          "27": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7124828199531086
+          },
+          "30": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7066666666666667
+          }
+        },
+        "best_epoch": 57,
+        "provenance": "outputs/component_ablation/seed44/context_full/eval.json"
+      },
+      "full_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6753585397653195,
+          "macro_f1": 0.6692795755972747
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6428571428571429,
+          "macro_f1": 0.606593268886502
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7285714285714285,
+          "macro_f1": 0.7025095171308354
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6428571428571429,
+            "macro_f1": 0.606593268886502
+          },
+          "6": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6155662493830485
+          },
+          "9": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6821946169772257
+          },
+          "12": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6737841945288754
+          },
+          "15": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6827158135981666
+          },
+          "18": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6458874458874458
+          },
+          "21": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6458874458874458
+          },
+          "24": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6458874458874458
+          },
+          "27": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.690506305288914
+          },
+          "30": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.7025095171308354
+          }
+        },
+        "best_epoch": 54,
+        "provenance": "outputs/component_ablation/seed44/full_bag/eval.json"
+      },
+      "mean_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6975228161668839,
+          "macro_f1": 0.6780138738577051
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.7,
+          "macro_f1": 0.6681164587046939
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7571428571428571,
+          "macro_f1": 0.7162600596625517
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6681164587046939
+          },
+          "6": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6613903743315508
+          },
+          "9": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6675371223758321
+          },
+          "12": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6689907564610451
+          },
+          "15": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6814394629730879
+          },
+          "18": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6828740109122509
+          },
+          "21": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6844803986456025
+          },
+          "24": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7162600596625517
+          },
+          "27": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7162600596625517
+          },
+          "30": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7162600596625517
+          }
+        },
+        "best_epoch": 66,
+        "provenance": "outputs/component_ablation/seed44/mean_jk_bag/eval.json"
+      },
+      "worst_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.711864406779661,
+          "macro_f1": 0.701213543542817
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.7142857142857143,
+          "macro_f1": 0.6849439775910364
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7857142857142857,
+          "macro_f1": 0.7454227168652002
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6849439775910364
+          },
+          "6": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7074720090934925
+          },
+          "9": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6818181818181819
+          },
+          "12": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6846006144393242
+          },
+          "15": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6919352874389588
+          },
+          "18": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7108611186410048
+          },
+          "21": {
+            "accuracy": 0.7714285714285715,
+            "macro_f1": 0.7337398085785182
+          },
+          "24": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7165969514356612
+          },
+          "27": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7174543000858791
+          },
+          "30": {
+            "accuracy": 0.7857142857142857,
+            "macro_f1": 0.7454227168652002
+          }
+        },
+        "best_epoch": -1,
+        "provenance": "outputs/component_ablation/seed44/worst_jk_bag/eval.json"
+      }
+    },
+    "45": {
+      "context_full": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6544980443285529,
+          "macro_f1": 0.644088815170386
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6,
+          "macro_f1": 0.5790122364735367
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7,
+          "macro_f1": 0.6626238799613413
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6,
+            "macro_f1": 0.5790122364735367
+          },
+          "6": {
+            "accuracy": 0.6428571428571429,
+            "macro_f1": 0.6053901722632373
+          },
+          "9": {
+            "accuracy": 0.6285714285714286,
+            "macro_f1": 0.596750700280112
+          },
+          "12": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6177350427350426
+          },
+          "15": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6538461538461539
+          },
+          "18": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6661968647107968
+          },
+          "21": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6661968647107968
+          },
+          "24": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6661968647107968
+          },
+          "27": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6640726817042607
+          },
+          "30": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6626238799613413
+          }
+        },
+        "best_epoch": 79,
+        "provenance": "outputs/component_ablation/seed45/context_full/eval.json"
+      },
+      "full_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6897001303780965,
+          "macro_f1": 0.671969185840225
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6714285714285714,
+          "macro_f1": 0.64538789428815
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7428571428571429,
+          "macro_f1": 0.7059719376668528
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.64538789428815
+          },
+          "6": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6623579620527457
+          },
+          "9": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6915372209489857
+          },
+          "12": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6840336134453782
+          },
+          "15": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6628701278082083
+          },
+          "18": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6628701278082083
+          },
+          "21": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7059719376668528
+          },
+          "24": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7217643276263965
+          },
+          "27": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7059719376668528
+          },
+          "30": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7059719376668528
+          }
+        },
+        "best_epoch": 31,
+        "provenance": "outputs/component_ablation/seed45/full_bag/eval.json"
+      },
+      "mean_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6584093872229465,
+          "macro_f1": 0.643518671972242
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6142857142857143,
+          "macro_f1": 0.5873115562014279
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7142857142857143,
+          "macro_f1": 0.6671803692237128
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6142857142857143,
+            "macro_f1": 0.5873115562014279
+          },
+          "6": {
+            "accuracy": 0.6428571428571429,
+            "macro_f1": 0.5967451963241437
+          },
+          "9": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6135764494477037
+          },
+          "12": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6060216907275732
+          },
+          "15": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6490299466615256
+          },
+          "18": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6652304781561748
+          },
+          "21": {
+            "accuracy": 0.7,
+            "macro_f1": 0.664131875192977
+          },
+          "24": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6586743588531075
+          },
+          "27": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6577079722984858
+          },
+          "30": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6671803692237128
+          }
+        },
+        "best_epoch": 79,
+        "provenance": "outputs/component_ablation/seed45/mean_jk_bag/eval.json"
+      },
+      "worst_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6636245110821382,
+          "macro_f1": 0.6382116085070754
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6571428571428571,
+          "macro_f1": 0.6249859943977591
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7142857142857143,
+          "macro_f1": 0.6701912901912902
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6249859943977591
+          },
+          "6": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.617609548323834
+          },
+          "9": {
+            "accuracy": 0.6428571428571429,
+            "macro_f1": 0.6160448179271709
+          },
+          "12": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6430792436140296
+          },
+          "15": {
+            "accuracy": 0.7,
+            "macro_f1": 0.66386871729824
+          },
+          "18": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6666479925303456
+          },
+          "21": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6333333333333333
+          },
+          "24": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6619093694565392
+          },
+          "27": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6701912901912902
+          },
+          "30": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6701912901912902
+          }
+        },
+        "best_epoch": -1,
+        "provenance": "outputs/component_ablation/seed45/worst_jk_bag/eval.json"
+      }
+    },
+    "46": {
+      "context_full": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6870925684485006,
+          "macro_f1": 0.6701589202299862
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6428571428571429,
+          "macro_f1": 0.6276137624861265
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7142857142857143,
+          "macro_f1": 0.6636943649338722
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6428571428571429,
+            "macro_f1": 0.6276137624861265
+          },
+          "6": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6567118553960659
+          },
+          "9": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6546307906652734
+          },
+          "12": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6569423043999315
+          },
+          "15": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6778620279512341
+          },
+          "18": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6569423043999315
+          },
+          "21": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6759899234475506
+          },
+          "24": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6588888888888889
+          },
+          "27": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6564877589453861
+          },
+          "30": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6636943649338722
+          }
+        },
+        "best_epoch": 38,
+        "provenance": "outputs/component_ablation/seed46/context_full/eval.json"
+      },
+      "full_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6805736636245111,
+          "macro_f1": 0.6578372271509227
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6571428571428571,
+          "macro_f1": 0.6257002801120448
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7428571428571429,
+          "macro_f1": 0.7028137319789358
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6257002801120448
+          },
+          "6": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6472549019607843
+          },
+          "9": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6451953231215445
+          },
+          "12": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6451953231215445
+          },
+          "15": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6451953231215445
+          },
+          "18": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6451953231215445
+          },
+          "21": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6759899234475506
+          },
+          "24": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6759899234475506
+          },
+          "27": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6846031746031747
+          },
+          "30": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7028137319789358
+          }
+        },
+        "best_epoch": 80,
+        "provenance": "outputs/component_ablation/seed46/full_bag/eval.json"
+      },
+      "mean_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6779661016949152,
+          "macro_f1": 0.6521030520765633
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6571428571428571,
+          "macro_f1": 0.6249447147279964
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7142857142857143,
+          "macro_f1": 0.6677713144133028
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6249447147279964
+          },
+          "6": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6196070878274268
+          },
+          "9": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6550903997962821
+          },
+          "12": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6472549019607843
+          },
+          "15": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6571221931395509
+          },
+          "18": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6659799403632422
+          },
+          "21": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6659799403632422
+          },
+          "24": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6894418842805939
+          },
+          "27": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.6999267399267399
+          },
+          "30": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6677713144133028
+          }
+        },
+        "best_epoch": 82,
+        "provenance": "outputs/component_ablation/seed46/mean_jk_bag/eval.json"
+      },
+      "worst_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6949152542372882,
+          "macro_f1": 0.6754165745983401
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6714285714285714,
+          "macro_f1": 0.6387878787878788
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7285714285714285,
+          "macro_f1": 0.6830370826491515
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6387878787878788
+          },
+          "6": {
+            "accuracy": 0.7,
+            "macro_f1": 0.653921568627451
+          },
+          "9": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6898598691334363
+          },
+          "12": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.6989344328563345
+          },
+          "15": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.6999267399267399
+          },
+          "18": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.6999267399267399
+          },
+          "21": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7029638225758915
+          },
+          "24": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7029638225758915
+          },
+          "27": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7029638225758915
+          },
+          "30": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6830370826491515
+          }
+        },
+        "best_epoch": -1,
+        "provenance": "outputs/component_ablation/seed46/worst_jk_bag/eval.json"
+      }
+    },
+    "47": {
+      "context_full": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6675358539765319,
+          "macro_f1": 0.6564175758560598
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6571428571428571,
+          "macro_f1": 0.6321661998132585
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.6571428571428571,
+          "macro_f1": 0.6347376283846872
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6321661998132585
+          },
+          "6": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.656416681505138
+          },
+          "9": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6559516733674956
+          },
+          "12": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6395741626794258
+          },
+          "15": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6294741532976827
+          },
+          "18": {
+            "accuracy": 0.6428571428571429,
+            "macro_f1": 0.6196926406926406
+          },
+          "21": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6374585940375415
+          },
+          "24": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.62787014327262
+          },
+          "27": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6206274509803922
+          },
+          "30": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6347376283846872
+          }
+        },
+        "best_epoch": 94,
+        "provenance": "outputs/component_ablation/seed47/context_full/eval.json"
+      },
+      "full_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6805736636245111,
+          "macro_f1": 0.6553963082560736
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6428571428571429,
+          "macro_f1": 0.6017455403213917
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7,
+          "macro_f1": 0.6553689780005569
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6428571428571429,
+            "macro_f1": 0.6017455403213917
+          },
+          "6": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6214565826330531
+          },
+          "9": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6366892911010559
+          },
+          "12": {
+            "accuracy": 0.6428571428571429,
+            "macro_f1": 0.5964195867026056
+          },
+          "15": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6656117781589479
+          },
+          "18": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6656117781589479
+          },
+          "21": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6417010663914688
+          },
+          "24": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.648903743315508
+          },
+          "27": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6426674529460907
+          },
+          "30": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6553689780005569
+          }
+        },
+        "best_epoch": 66,
+        "provenance": "outputs/component_ablation/seed47/full_bag/eval.json"
+      },
+      "mean_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6870925684485006,
+          "macro_f1": 0.672017229315778
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6714285714285714,
+          "macro_f1": 0.6327336195447651
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.6857142857142857,
+          "macro_f1": 0.6548869624341324
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6327336195447651
+          },
+          "6": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6434972367325308
+          },
+          "9": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.644084249084249
+          },
+          "12": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6449910152740342
+          },
+          "15": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6543650793650795
+          },
+          "18": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6543650793650795
+          },
+          "21": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6543650793650795
+          },
+          "24": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6543650793650795
+          },
+          "27": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6534905660377358
+          },
+          "30": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6548869624341324
+          }
+        },
+        "best_epoch": 45,
+        "provenance": "outputs/component_ablation/seed47/mean_jk_bag/eval.json"
+      },
+      "worst_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6844850065189049,
+          "macro_f1": 0.6659395665802166
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6571428571428571,
+          "macro_f1": 0.6237908496732028
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7,
+          "macro_f1": 0.6640726817042607
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6237908496732028
+          },
+          "6": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6578944911297853
+          },
+          "9": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6848978472507884
+          },
+          "12": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6564981080151359
+          },
+          "15": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6542368742368743
+          },
+          "18": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6528883251413774
+          },
+          "21": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6555704099821748
+          },
+          "24": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6543650793650795
+          },
+          "27": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6640726817042607
+          },
+          "30": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6640726817042607
+          }
+        },
+        "best_epoch": -1,
+        "provenance": "outputs/component_ablation/seed47/worst_jk_bag/eval.json"
+      }
+    },
+    "48": {
+      "context_full": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6857887874837028,
+          "macro_f1": 0.6700215141968989
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6571428571428571,
+          "macro_f1": 0.6340813798360968
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7428571428571429,
+          "macro_f1": 0.706162095376806
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6340813798360968
+          },
+          "6": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.67998445998446
+          },
+          "9": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6849586866929576
+          },
+          "12": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.699047619047619
+          },
+          "15": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7188611727830743
+          },
+          "18": {
+            "accuracy": 0.7714285714285715,
+            "macro_f1": 0.7362421185372006
+          },
+          "21": {
+            "accuracy": 0.7714285714285715,
+            "macro_f1": 0.7391152562676477
+          },
+          "24": {
+            "accuracy": 0.7714285714285715,
+            "macro_f1": 0.7391152562676477
+          },
+          "27": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7218182503118982
+          },
+          "30": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.706162095376806
+          }
+        },
+        "best_epoch": 49,
+        "provenance": "outputs/component_ablation/seed48/context_full/eval.json"
+      },
+      "full_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.666232073011734,
+          "macro_f1": 0.6490108814787934
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6,
+          "macro_f1": 0.5738310708898945
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7428571428571429,
+          "macro_f1": 0.7173308047884319
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6,
+            "macro_f1": 0.5738310708898945
+          },
+          "6": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6496969696969697
+          },
+          "9": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6783208020050125
+          },
+          "12": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6875152285608348
+          },
+          "15": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6875152285608348
+          },
+          "18": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6875152285608348
+          },
+          "21": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6983167006130374
+          },
+          "24": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6983167006130374
+          },
+          "27": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.69616647720096
+          },
+          "30": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7173308047884319
+          }
+        },
+        "best_epoch": 96,
+        "provenance": "outputs/component_ablation/seed48/full_bag/eval.json"
+      },
+      "mean_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6649282920469362,
+          "macro_f1": 0.6400380425182071
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6285714285714286,
+          "macro_f1": 0.5899783549783549
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7285714285714285,
+          "macro_f1": 0.6771193115196568
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6285714285714286,
+            "macro_f1": 0.5899783549783549
+          },
+          "6": {
+            "accuracy": 0.6428571428571429,
+            "macro_f1": 0.6197743541861189
+          },
+          "9": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6579217273954117
+          },
+          "12": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.664757888558067
+          },
+          "15": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6665914786967418
+          },
+          "18": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6590492359932089
+          },
+          "21": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6771193115196568
+          },
+          "24": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6771193115196568
+          },
+          "27": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6771193115196568
+          },
+          "30": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6771193115196568
+          }
+        },
+        "best_epoch": 56,
+        "provenance": "outputs/component_ablation/seed48/mean_jk_bag/eval.json"
+      },
+      "worst_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6675358539765319,
+          "macro_f1": 0.6402161773797148
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6428571428571429,
+          "macro_f1": 0.6012210012210012
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7571428571428571,
+          "macro_f1": 0.7187731359069275
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6428571428571429,
+            "macro_f1": 0.6012210012210012
+          },
+          "6": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6302933127273898
+          },
+          "9": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.6970012321868639
+          },
+          "12": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6942443024229922
+          },
+          "15": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7100768049155146
+          },
+          "18": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6942443024229922
+          },
+          "21": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7187731359069275
+          },
+          "24": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7187731359069275
+          },
+          "27": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7187731359069275
+          },
+          "30": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7187731359069275
+          }
+        },
+        "best_epoch": -1,
+        "provenance": "outputs/component_ablation/seed48/worst_jk_bag/eval.json"
+      }
+    },
+    "49": {
+      "context_full": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6883963494132985,
+          "macro_f1": 0.6637646532013696
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.7428571428571429,
+          "macro_f1": 0.7136206896551724
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7428571428571429,
+          "macro_f1": 0.7013187962454571
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7136206896551724
+          },
+          "6": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6930701754385964
+          },
+          "9": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7156410256410256
+          },
+          "12": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7068181620303863
+          },
+          "15": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7156410256410256
+          },
+          "18": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7003665491271602
+          },
+          "21": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7003665491271602
+          },
+          "24": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.698171943098604
+          },
+          "27": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7032201471420487
+          },
+          "30": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7013187962454571
+          }
+        },
+        "best_epoch": 61,
+        "provenance": "outputs/component_ablation/seed49/context_full/eval.json"
+      },
+      "full_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6688396349413298,
+          "macro_f1": 0.6477216257327004
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6857142857142857,
+          "macro_f1": 0.6671930178589445
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7428571428571429,
+          "macro_f1": 0.6963587289903079
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6671930178589445
+          },
+          "6": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6683116883116883
+          },
+          "9": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6473131357806281
+          },
+          "12": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6622089819534371
+          },
+          "15": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6596031746031746
+          },
+          "18": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6757803992740472
+          },
+          "21": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6807372600637542
+          },
+          "24": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6858105201370144
+          },
+          "27": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.6963587289903079
+          },
+          "30": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.6963587289903079
+          }
+        },
+        "best_epoch": 37,
+        "provenance": "outputs/component_ablation/seed49/full_bag/eval.json"
+      },
+      "mean_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6675358539765319,
+          "macro_f1": 0.6435908349060789
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6571428571428571,
+          "macro_f1": 0.6476890756302521
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7428571428571429,
+          "macro_f1": 0.6925901811539635
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6476890756302521
+          },
+          "6": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6514396284829721
+          },
+          "9": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6651581762648563
+          },
+          "12": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6752042674993495
+          },
+          "15": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6596031746031746
+          },
+          "18": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.6943107769423559
+          },
+          "21": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.6925901811539635
+          },
+          "24": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.6925901811539635
+          },
+          "27": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.6925901811539635
+          },
+          "30": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.6925901811539635
+          }
+        },
+        "best_epoch": 49,
+        "provenance": "outputs/component_ablation/seed49/mean_jk_bag/eval.json"
+      },
+      "worst_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6883963494132985,
+          "macro_f1": 0.6697735561060869
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6714285714285714,
+          "macro_f1": 0.644572192513369
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7285714285714285,
+          "macro_f1": 0.6772522195473016
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.644572192513369
+          },
+          "6": {
+            "accuracy": 0.7,
+            "macro_f1": 0.665079365079365
+          },
+          "9": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6774412705190969
+          },
+          "12": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6858105201370144
+          },
+          "15": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7142375168690959
+          },
+          "18": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6733910533910535
+          },
+          "21": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.6982778605729425
+          },
+          "24": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6772522195473016
+          },
+          "27": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6772522195473016
+          },
+          "30": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6772522195473016
+          }
+        },
+        "best_epoch": -1,
+        "provenance": "outputs/component_ablation/seed49/worst_jk_bag/eval.json"
+      }
+    },
+    "50": {
+      "context_full": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6740547588005215,
+          "macro_f1": 0.6527923571528034
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6571428571428571,
+          "macro_f1": 0.6236249845850289
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7571428571428571,
+          "macro_f1": 0.7111611138941127
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6236249845850289
+          },
+          "6": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6540806561859194
+          },
+          "9": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6625298540468819
+          },
+          "12": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6826366764368549
+          },
+          "15": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6795223352498894
+          },
+          "18": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.6918645772085453
+          },
+          "21": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.6933177933177934
+          },
+          "24": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7125169210807034
+          },
+          "27": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7019492304428784
+          },
+          "30": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7111611138941127
+          }
+        },
+        "best_epoch": 54,
+        "provenance": "outputs/component_ablation/seed50/context_full/eval.json"
+      },
+      "full_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6857887874837028,
+          "macro_f1": 0.6652128805014538
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6571428571428571,
+          "macro_f1": 0.6187390043736793
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7428571428571429,
+          "macro_f1": 0.7005749668288368
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6187390043736793
+          },
+          "6": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6430862533692723
+          },
+          "9": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6725047913902403
+          },
+          "12": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6826366764368549
+          },
+          "15": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.680896598863931
+          },
+          "18": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6827695844644998
+          },
+          "21": {
+            "accuracy": 0.7571428571428571,
+            "macro_f1": 0.7125169210807034
+          },
+          "24": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7005749668288368
+          },
+          "27": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7019492304428784
+          },
+          "30": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7005749668288368
+          }
+        },
+        "best_epoch": 54,
+        "provenance": "outputs/component_ablation/seed50/full_bag/eval.json"
+      },
+      "mean_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6610169491525424,
+          "macro_f1": 0.6438369227230917
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6285714285714286,
+          "macro_f1": 0.6128654970760233
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7285714285714285,
+          "macro_f1": 0.686070791953145
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6285714285714286,
+            "macro_f1": 0.6128654970760233
+          },
+          "6": {
+            "accuracy": 0.6428571428571429,
+            "macro_f1": 0.6202608213096559
+          },
+          "9": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6480302360178521
+          },
+          "12": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6580006165145484
+          },
+          "15": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6667807958028946
+          },
+          "18": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7019492304428784
+          },
+          "21": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.686070791953145
+          },
+          "24": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6846749226006192
+          },
+          "27": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.686070791953145
+          },
+          "30": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.686070791953145
+          }
+        },
+        "best_epoch": 53,
+        "provenance": "outputs/component_ablation/seed50/mean_jk_bag/eval.json"
+      },
+      "worst_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6714471968709257,
+          "macro_f1": 0.6548458665854117
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6285714285714286,
+          "macro_f1": 0.5972315101479188
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7285714285714285,
+          "macro_f1": 0.686070791953145
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6285714285714286,
+            "macro_f1": 0.5972315101479188
+          },
+          "6": {
+            "accuracy": 0.6428571428571429,
+            "macro_f1": 0.6160448179271709
+          },
+          "9": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6575599128540306
+          },
+          "12": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6564794338788147
+          },
+          "15": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6463495637489446
+          },
+          "18": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6846749226006192
+          },
+          "21": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6846749226006192
+          },
+          "24": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6846749226006192
+          },
+          "27": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.686070791953145
+          },
+          "30": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.686070791953145
+          }
+        },
+        "best_epoch": -1,
+        "provenance": "outputs/component_ablation/seed50/worst_jk_bag/eval.json"
+      }
+    },
+    "51": {
+      "context_full": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.666232073011734,
+          "macro_f1": 0.6469754681385149
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6571428571428571,
+          "macro_f1": 0.6322435044567458
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7428571428571429,
+          "macro_f1": 0.7042645621699748
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6322435044567458
+          },
+          "6": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6456223515047045
+          },
+          "9": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6649896464452796
+          },
+          "12": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6717693074622287
+          },
+          "15": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6949874308697839
+          },
+          "18": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7088733488733489
+          },
+          "21": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7088733488733489
+          },
+          "24": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7088733488733489
+          },
+          "27": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7073071384138184
+          },
+          "30": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7042645621699748
+          }
+        },
+        "best_epoch": 65,
+        "provenance": "outputs/component_ablation/seed51/context_full/eval.json"
+      },
+      "full_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6531942633637549,
+          "macro_f1": 0.633616359361324
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6285714285714286,
+          "macro_f1": 0.5923824936673234
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.6857142857142857,
+          "macro_f1": 0.6378354978354979
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6285714285714286,
+            "macro_f1": 0.5923824936673234
+          },
+          "6": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6383850091760842
+          },
+          "9": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6511985665241686
+          },
+          "12": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6316826156299842
+          },
+          "15": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6532581453634085
+          },
+          "18": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6419152432267186
+          },
+          "21": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6378354978354979
+          },
+          "24": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6378354978354979
+          },
+          "27": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6378354978354979
+          },
+          "30": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6378354978354979
+          }
+        },
+        "best_epoch": 64,
+        "provenance": "outputs/component_ablation/seed51/full_bag/eval.json"
+      },
+      "mean_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.6375488917861799,
+          "macro_f1": 0.6243539980385598
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.5857142857142857,
+          "macro_f1": 0.5599999999999999
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7285714285714285,
+          "macro_f1": 0.6938838475499093
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.5857142857142857,
+            "macro_f1": 0.5599999999999999
+          },
+          "6": {
+            "accuracy": 0.6571428571428571,
+            "macro_f1": 0.6296272355095884
+          },
+          "9": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6707231880606493
+          },
+          "12": {
+            "accuracy": 0.6857142857142857,
+            "macro_f1": 0.6621794871794872
+          },
+          "15": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6718238993710692
+          },
+          "18": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.682406015037594
+          },
+          "21": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6921212121212121
+          },
+          "24": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6921212121212121
+          },
+          "27": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6921212121212121
+          },
+          "30": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6938838475499093
+          }
+        },
+        "best_epoch": 47,
+        "provenance": "outputs/component_ablation/seed51/mean_jk_bag/eval.json"
+      },
+      "worst_jk_bag": {
+        "all3": {
+          "n": 767,
+          "accuracy": 0.7014341590612777,
+          "macro_f1": 0.6765982346628954
+        },
+        "first": {
+          "n": 70,
+          "accuracy": 0.6714285714285714,
+          "macro_f1": 0.6323652419365281
+        },
+        "last": {
+          "n": 70,
+          "accuracy": 0.7428571428571429,
+          "macro_f1": 0.7004427577482606
+        },
+        "n_contexts": 70,
+        "trajectory": {
+          "3": {
+            "accuracy": 0.6714285714285714,
+            "macro_f1": 0.6323652419365281
+          },
+          "6": {
+            "accuracy": 0.7142857142857143,
+            "macro_f1": 0.6554510529753943
+          },
+          "9": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.6712903225806451
+          },
+          "12": {
+            "accuracy": 0.7,
+            "macro_f1": 0.6582258064516129
+          },
+          "15": {
+            "accuracy": 0.7285714285714285,
+            "macro_f1": 0.684041155683144
+          },
+          "18": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.699621095750128
+          },
+          "21": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.699621095750128
+          },
+          "24": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.6965509136847053
+          },
+          "27": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7004427577482606
+          },
+          "30": {
+            "accuracy": 0.7428571428571429,
+            "macro_f1": 0.7004427577482606
+          }
+        },
+        "best_epoch": -1,
+        "provenance": "outputs/component_ablation/seed51/worst_jk_bag/eval.json"
+      }
+    }
+  }
+}

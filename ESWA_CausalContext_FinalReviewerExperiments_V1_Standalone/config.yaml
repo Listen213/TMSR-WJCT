@@ -1,0 +1,200 @@
+project_name: ESWA_CausalContext_FinalReviewerExperiments_V1_Standalone
+purpose: Final reviewer-closure experiment suite for the TMSR-WJCT ESWA manuscript.
+  Standalone runtime depends only on raw ShipsEar, DeepShip and Wolfset datasets;
+  optional one-time checkpoint copying only avoids unnecessary retraining.
+paths:
+  raw_shipsear: /root/autodl-tmp/ShipsEar
+  raw_deepship: /root/autodl-tmp/DeepShip
+  cache_dir: ./cache
+  manifest_dir: ./manifests
+  output_dir: ./outputs
+  table_dir: ./paper_tables
+  report_dir: ./reports
+  figure_dir: ./figures
+  raw_wolfset: /root/autodl-tmp/Wolfset
+seeds:
+- 42
+- 43
+- 44
+- 45
+- 46
+- 47
+- 48
+- 49
+- 50
+- 51
+primary_seed: 48
+frontend:
+  sample_rate: 16000
+  clip_seconds: 3.0
+  n_fft: 4096
+  win_length: 4096
+  hop_length: 1024
+  n_mels: 128
+  power: 2.0
+  center: true
+  mel_scale: htk
+  waveform_zscore: true
+  eps: 1.0e-06
+  cache_dtype_shipsear: float32
+  cache_dtype_deepship: float32
+  cache_dtype_wolfset: float32
+shipsear:
+  validation_fraction_non_test: 0.15
+  fixed_test_ids:
+    A:
+    - 28
+    - 74
+    - 75
+    - 94
+    B:
+    - 26
+    - 29
+    - 51
+    - 70
+    C:
+    - 8
+    - 10
+    - 12
+    - 14
+    - 54
+    - 62
+    D:
+    - 19
+    - 23
+    - 25
+    E:
+    - 83
+    - 89
+    - 91
+  expected_total_clips: 3738
+  expected_test_clips: 767
+  expected_non_test_clips: 2971
+deepship:
+  class_names:
+  - Cargo
+  - Passengership
+  - Tanker
+  - Tug
+  train_fraction_vessels: 0.7
+  val_fraction_vessels: 0.15
+  expected_recording_units: 588
+  expected_vessel_groups: 242
+training:
+  batch_size: 256
+  eval_batch_size: 256
+  lr: 0.0003
+  weight_decay: 0.0001
+  warmup_epochs: 5
+  min_lr_ratio: 0.05
+  grad_clip_norm: 5.0
+  shipsear_epochs: 100
+  shipsear_patience: 12
+  deepship_epochs: 60
+  deepship_patience: 8
+  num_workers: 0
+  amp: false
+  wolfset_epochs: 60
+  wolfset_patience: 8
+context_training:
+  clips_per_context: 10
+  quarters: 4
+  shipsear_contexts_per_batch: 12
+  shipsear_steps_per_epoch: 24
+  deepship_contexts_per_batch: 16
+  deepship_steps_per_epoch: 160
+  variants:
+  - context_full
+  - full_bag
+  - mean_jk_bag
+  - worst_jk_bag
+  wolfset_contexts_per_batch: 16
+  wolfset_steps_per_epoch: 120
+modern_baselines:
+  models:
+  - uatfsn_reimpl
+  - lhknet_reimpl
+  datasets:
+  - shipsear
+  - deepship
+  - wolfset
+  common_frontend: true
+  uatfsn:
+    base_tau: 32
+    kernel: 3
+  lhknet:
+    stem_channels: 32
+    branch_channels:
+    - 52
+    - 88
+    - 144
+    expansion: 2.0
+    dropout: 0.2
+    aux_alpha: 1.0
+    diversity_beta: 0.1
+    warmup_main_only_epochs: 5
+    branch_specialization_until_epoch: 35
+runtime:
+  device: cuda
+  deterministic: false
+benchmark:
+  cpu_threads:
+  - 1
+  - 4
+  warmup: 30
+  repeats_cpu: 160
+  repeats_gpu: 300
+  input_shape:
+  - 1
+  - 1
+  - 128
+  - 47
+  models:
+  - tmsr
+  - uatfsn_reimpl
+  - lhknet_reimpl
+  - crnn
+  - efficientnet_b0
+  - resnet18
+statistics:
+  confidence: 0.95
+  multiple_testing: holm
+  endpoints:
+  - all3_acc_pct
+  - all3_f1_pct
+  - acc30_pct
+  - f1_30_pct
+optional_imports:
+  reviewer_patch_root: /root/autodl-tmp/ESWA_CausalContext_ReviewerPatch_V1
+  shipsear_paper_suite_root: /root/autodl-tmp/ShipsEar_CausalContext_PaperSuite_V1_Standalone
+  deepship_paper_suite_root: /root/autodl-tmp/DeepShip_CausalContext_PaperSuite_V2_Standalone
+  wolfset_paper_suite_root: /root/autodl-tmp/Wolfset_CausalContext_PaperSuite_V1_Standalone
+wolfset:
+  class_names:
+  - Motor1_4p5HP
+  - Motor2_18HP
+  - Motor3_8HP
+  - Motor4_3p6HP
+  train_fraction_groups: 0.7
+  val_fraction_groups: 0.15
+  main_group: configuration
+  expected_task_recordings: 97
+  expected_configuration_groups: 57
+calibration:
+  enabled: true
+  bins: 15
+  datasets:
+  - shipsear
+  - deepship
+  - wolfset
+  horizons_seconds:
+  - 3
+  - 6
+  - 9
+  - 12
+  - 15
+  - 18
+  - 21
+  - 24
+  - 27
+  - 30

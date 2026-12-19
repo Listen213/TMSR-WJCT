@@ -1,0 +1,35 @@
+project_name: ShipsEar_NoiseRobustness_Comparison_V1
+description: >-
+  Supplementary waveform-noise robustness evaluation for ShipsEar. Reuses
+  existing TMSR-WJCT noise results and existing TMSR-CE checkpoints when found.
+  No model training is performed by this project.
+
+paths:
+  # Existing completed main project: noise caches and WJCT checkpoints/results.
+  shipsear_project: /root/autodl-tmp/ShipsEar_CausalContext_PaperSuite_V1_Standalone
+  # Existing completed supplementary project: CE-only TMSR checkpoints.
+  extra_project: /root/autodl-tmp/ESWA_CausalContext_ExtraExperiments_V1
+  raw_shipsear: /root/autodl-tmp/ShipsEar
+  bundled_wjct_runs: data/tmsr_wjct_noise_all_runs.csv
+  output_dir: outputs
+  figure_dir: figures
+  report_dir: reports
+  table_dir: paper_tables
+
+experiment:
+  seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+  noise_types: [white, pink, impulsive]
+  snr_db: [20, 10, 5, 0]
+  context_chunks: 10
+  chunk_seconds: 3
+  epsilon: 1.0e-6
+  batch_size: 256
+  model:
+    num_classes: 5
+    channels: [20, 32, 48, 80]
+    dropout: 0.2
+    moment_project_kernel: 5
+    variant: tmsr_meanstd
+
+runtime:
+  device: cuda

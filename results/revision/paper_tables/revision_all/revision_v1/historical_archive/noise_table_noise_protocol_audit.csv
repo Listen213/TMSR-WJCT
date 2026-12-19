@@ -1,0 +1,13 @@
+noise,snr_db,n_clips,feature_shape,labels_match_reference,recording_ids_match,clip_indices_match,global_indices_match,feature_shape_match,finite_features,status
+white,20,767,"(767, 1, 128, 47)",True,True,True,True,True,True,PASS
+white,10,767,"(767, 1, 128, 47)",True,True,True,True,True,True,PASS
+white,5,767,"(767, 1, 128, 47)",True,True,True,True,True,True,PASS
+white,0,767,"(767, 1, 128, 47)",True,True,True,True,True,True,PASS
+pink,20,767,"(767, 1, 128, 47)",True,True,True,True,True,True,PASS
+pink,10,767,"(767, 1, 128, 47)",True,True,True,True,True,True,PASS
+pink,5,767,"(767, 1, 128, 47)",True,True,True,True,True,True,PASS
+pink,0,767,"(767, 1, 128, 47)",True,True,True,True,True,True,PASS
+impulsive,20,767,"(767, 1, 128, 47)",True,True,True,True,True,True,PASS
+impulsive,10,767,"(767, 1, 128, 47)",True,True,True,True,True,True,PASS
+impulsive,5,767,"(767, 1, 128, 47)",True,True,True,True,True,True,PASS
+impulsive,0,767,"(767, 1, 128, 47)",True,True,True,True,True,True,PASS

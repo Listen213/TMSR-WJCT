@@ -1,0 +1,6 @@
+{
+  "coverage_note": "Only explicit MMSI column in matched recording table or nine-digit suffix of vessel_name_raw; not inferred from class, filenames or dates. Missing IDs remain unknown. Name normalization ignores class for this audit, unlike original class-aware group IDs.",
+  "metadata_file": "/root/autodl-tmp/DeepShip_CausalContext_PaperSuite_V2_Standalone/cache/recording_table.csv",
+  "n_records": 588,
+  "mmsi_known": 6
+}

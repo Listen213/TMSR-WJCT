@@ -1,0 +1,66 @@
+project_name: ESWA_CausalContext_ReviewerPatch_V1
+purpose: >-
+  Reviewer-oriented patch for the ESWA TMSR-WJCT manuscript. Reuse completed
+  experiments/checkpoints whenever possible; train only the missing mechanism
+  attribution ablations on ShipsEar.
+
+source_projects:
+  shipsear_root: /root/autodl-tmp/ShipsEar_CausalContext_PaperSuite_V1_Standalone
+  deepship_root: /root/autodl-tmp/DeepShip_CausalContext_PaperSuite_V2_Standalone
+  wolfset_root: /root/autodl-tmp/Wolfset_CausalContext_PaperSuite_V1_Standalone
+  eswa_extra_root: /root/autodl-tmp/ESWA_CausalContext_ExtraExperiments_V1
+  noise_final_root: /root/autodl-tmp/ShipsEar_NoiseRobustness_Comparison_V1
+
+shipsear_inputs:
+  cache_rel: cache/official_power_allclips.pt
+  manifest_pattern_rel: manifests/seed{seed}.json
+  wjct_checkpoint_pattern_rel: outputs/seed{seed}/encoder_wjct/model.pth
+  # This checkpoint exists only for the primary ablation seed in the original suite.
+  cbjs_seed48_checkpoint_rel: outputs/ablations_training/cbjs/model.pth
+  ce_checkpoint_pattern_from_extra: outputs/robustness_models/ce/shipsear/seed{seed}/model.pth
+
+model:
+  num_classes: 5
+  channels: [20, 32, 48, 80]
+  dropout: 0.2
+  moment_kernel: 5
+
+frontend:
+  eps: 1.0e-6
+
+training:
+  core_seeds: [42, 48, 51]
+  full_seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+  batch_size_eval: 256
+  epochs: 100
+  patience: 12
+  warmup_epochs: 5
+  lr: 0.0003
+  min_lr_ratio: 0.05
+  weight_decay: 0.0001
+  grad_clip_norm: 5.0
+  contexts_per_batch: 12
+  clips_per_context: 10
+  steps_per_epoch: 24
+  quarters: 4
+  # Fair mechanism attribution: every trainable variant below uses the same
+  # context sampler and same full-view validation rule.
+  variants: [context_full, full_bag, mean_jk_bag, worst_jk_bag]
+
+runtime:
+  device: cuda
+  num_workers: 0
+
+cpu_benchmark:
+  models: [tmsr, crnn, efficientnet_b0, resnet18]
+  threads: [1, 4]
+  warmup: 20
+  repeats: 120
+  input_shape: [1, 1, 128, 47]
+
+existing_result_sources:
+  baseline_runs_rel: paper_tables/table_same_protocol_baseline_runs_nomobilenet.csv
+  baseline_summary_rel: paper_tables/table_same_protocol_baseline_summary_nomobilenet.csv
+  wjct_ce_stats_rel: paper_tables/table_wjct_vs_ce_paired_stats.csv
+  noise_report_rel: reports/final_noise_analysis_report.md
+  noise_stats_rel: paper_tables/table_noise_paired_statistics.csv

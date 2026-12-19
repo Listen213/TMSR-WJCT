@@ -1,0 +1,156 @@
+project_name: Wolfset_CausalContext_PaperSuite_V1_Standalone
+purpose: >-
+  Standalone Wolfset-M4 experiment suite for ultra-lightweight 3 s acoustic
+  perception plus causal 3-30 s evidence accumulation. Runtime depends only on
+  raw /root/autodl-tmp/Wolfset. The main task is four-class single-motor source
+  identification (Motor1..Motor4) with experimental-configuration-disjoint splits.
+
+paths:
+  raw_wolfset: /root/autodl-tmp/Wolfset
+  cache_dir: ./cache
+  manifest_dir: ./manifests
+  output_dir: ./outputs
+  report_dir: ./reports
+  paper_table_dir: ./paper_tables
+  figure_dir: ./figures
+
+benchmark:
+  primary_seed: 48
+  seeds_10: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+  class_names: [Motor1_4p5HP, Motor2_18HP, Motor3_8HP, Motor4_3p6HP]
+  source_expected_wavs_total: 168
+  task_definition: >-
+    Keep regular A-recordings containing exactly one active combustion motor among
+    motors 1-4 and no electric Motor5. Exclude E recordings, target-free noise/
+    transient recordings, Motor5-only recordings and multi-motor combinations.
+    Label is active motor identity, independent of speed, transient and noise code.
+  main_group: configuration
+  main_protocol: configuration_disjoint_repeated_holdout
+  train_fraction_groups: 0.70
+  val_fraction_groups: 0.15
+  test_fraction_groups: 0.15
+  split_note: >-
+    The optional repeat suffix xNN is removed when defining split groups. Thus all
+    repeated recordings sharing one AxxxxxTttNnn experimental setup remain in the
+    same split. This prevents near-duplicate condition leakage across train/val/test.
+  frozen_main_method:
+    encoder: TMSR
+    training: WJCT
+    deployment: full_3s_encoder_plus_causal_cumulative_logit_mean
+    primary_context_seconds: 30
+
+profile:
+  sample_rate: 16000
+  clip_seconds: 3.0
+  n_fft: 4096
+  win_length: 4096
+  hop_length: 1024
+  n_mels: 128
+  power: 2.0
+  waveform_zscore: true
+  center: true
+  mel_scale: htk
+  cache_dtype: float32
+  batch_size: 256
+  lr: 0.0003
+  weight_decay: 0.0001
+  epochs: 60
+  early_stop_patience: 8
+  warmup_epochs: 5
+  min_lr_ratio: 0.05
+  grad_clip_norm: 5.0
+  label_smoothing: 0.0
+
+frontend:
+  mode: log1p_z
+  eps: 1.0e-6
+
+model:
+  num_classes: 4
+  channels: [20, 32, 48, 80]
+  dropout: 0.2
+  moment_project_kernel: 5
+  variant: tmsr_meanstd
+  max_total_params: 200000
+
+runtime:
+  device: cuda
+  num_workers: 0
+  deterministic: false
+
+context_training:
+  clips_per_context: 10
+  contexts_per_batch: 16
+  steps_per_epoch: 120
+  quarters: 4
+
+cbjs:
+  clips_per_context: 10
+  contexts_per_batch: 16
+  steps_per_epoch: 120
+  contiguous_context: true
+  recording_sampling: proportional_to_valid_context_windows
+
+wjct:
+  quarters: 4
+  train_all_leave_one_quarter_views: true
+  per_clip_worst_case: true
+  deployment_view: full_3s_only
+  loss: mean(full_clip_CE, per_clip_max_over_4_jackknife_CE, full_context_bag_CE)
+  no_test_time_ensemble: true
+  no_extra_audio: true
+  no_teacher: true
+  no_kd: true
+
+streaming:
+  name: SEMA_ablation_only
+  full_context_chunks: 10
+  chunk_seconds: 3
+  gate_hidden: 16
+  gate_span: 0.5
+  gate_epochs: 30
+  gate_patience: 6
+  gate_lr: 0.001
+  gate_weight_decay: 0.0001
+  gate_steps_per_epoch: 60
+  gate_contexts_per_batch: 16
+  gate_validation_vessel_fraction: 0.20
+  encoder_frozen_during_gate_training: true
+  positive_weight_range: [0.5, 1.5]
+
+segment_random:
+  train_fraction: 0.70
+  val_fraction: 0.15
+  test_fraction: 0.15
+  seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+  training: ce_only
+  note: leakage_prone_diagnostic_only_same_recording_and_same_configuration_overlap_is_measured
+
+noise:
+  types: [white, pink, impulsive]
+  snr_db: [20, 10, 5, 0]
+  eval_seeds: [42, 48, 51]
+  deterministic_noise_seed: 20261027
+  note: waveform_domain_synthetic_noise_on_each_seeds_heldout_configurations
+
+aggregation_ablation:
+  ema_alpha: 0.5
+  methods: [current, cumlogit_mean, cumprob_mean, median_logit, majority_vote, ema_logit, max_confidence, sema]
+
+training_ablation:
+  seed: 48
+  variants: [ce_only, cbjs, tjct, wjct, wjct_mean_only]
+
+configuration_cv5:
+  enabled: true
+  seed: 20261027
+
+recording_cv5:
+  enabled: true
+  seed: 20261027
+
+reporting:
+  primary_metrics: [accuracy, macro_precision, macro_recall, macro_f1, average4, recording_balanced_accuracy, group_balanced_accuracy]
+  horizons_seconds: [3, 6, 9, 12, 15, 18, 21, 24, 27, 30]
+  bootstrap_group_replicates: 2000
+  confidence_level: 0.95

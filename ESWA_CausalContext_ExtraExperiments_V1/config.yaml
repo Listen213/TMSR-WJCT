@@ -1,0 +1,69 @@
+project_name: ESWA_CausalContext_ExtraExperiments_V1
+purpose: >-
+  Supplementary ESWA experiment suite. It reuses the exact caches, manifests and
+  completed WJCT main-result JSON files from the three existing paper projects,
+  and only runs the experiments that are still missing: same-protocol standard
+  baselines and multi-seed CE-vs-WJCT paired validation.
+
+source_projects:
+  shipsear:
+    root: /root/autodl-tmp/ShipsEar_CausalContext_PaperSuite_V1_Standalone
+    cache: cache/official_power_allclips.pt
+    manifest_pattern: manifests/seed{seed}.json
+    wjct_eval_pattern: outputs/seed{seed}/streaming_official.json
+    num_classes: 5
+    group_key: recording_id
+    protocol_label: recording-aware fixed-test protocol
+  deepship:
+    root: /root/autodl-tmp/DeepShip_CausalContext_PaperSuite_V2_Standalone
+    cache: cache/deepship_power_allclips.pt
+    manifest_pattern: manifests/seed{seed}.json
+    wjct_eval_pattern: outputs/seed{seed}/streaming_main.json
+    num_classes: 4
+    group_key: vessel_id
+    protocol_label: vessel-name-disjoint repeated holdout
+  wolfset:
+    root: /root/autodl-tmp/Wolfset_CausalContext_PaperSuite_V1_Standalone
+    cache: cache/wolfset_power_allclips.pt
+    manifest_pattern: manifests/seed{seed}.json
+    wjct_eval_pattern: outputs/seed{seed}/streaming_main.json
+    num_classes: 4
+    group_key: group_id
+    protocol_label: configuration-disjoint repeated holdout
+
+seeds:
+  full_10: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+  baseline_core: [42, 48, 51]
+
+experiments:
+  wjct_vs_ce:
+    seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+    train_ce_only: true
+    reuse_existing_wjct_results: true
+  same_protocol_baselines:
+    models: [resnet18, mobilenet_v3_small, efficientnet_b0, crnn, tmsr_ce]
+    core_seeds: [42, 48, 51]
+    full_seeds: [42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+    pretrained: false
+    aggregation: cumlogit_mean
+    context_chunks: 10
+    save_checkpoints: false
+
+training:
+  optimizer: adamw
+  lr: 0.0003
+  weight_decay: 0.0001
+  warmup_epochs: 5
+  min_lr_ratio: 0.05
+  grad_clip_norm: 5.0
+  batch_size: 256
+  num_workers: 0
+  # Dataset-specific epoch/patience values are inherited from each source project's config.yaml.
+
+statistics:
+  bootstrap_replicates: 10000
+  confidence_level: 0.95
+  seed: 20261027
+
+runtime:
+  device: cuda

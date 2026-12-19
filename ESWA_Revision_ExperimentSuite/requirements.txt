@@ -1,0 +1,9 @@
+# Reuse the original AutoDL PyTorch/CUDA environment.
+# Do NOT pip-install a different torch build over a working CUDA environment.
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+PyYAML
+# torch (user's existing GPU build, 2.7.1+cu118 in the original experiments)

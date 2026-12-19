@@ -1,0 +1,5 @@
+variant,n,train_seconds_mean,train_seconds_std,peak_gpu_mb_mean,best_epoch_mean
+context_full,1,49.17928748577833,,861.67333984375,57.0
+full_bag,1,72.34062457084656,,861.67333984375,96.0
+mean_jk_bag,1,77.47555117309093,,861.67333984375,78.0
+worst_jk_bag,1,76.4078277349472,,861.67333984375,78.0

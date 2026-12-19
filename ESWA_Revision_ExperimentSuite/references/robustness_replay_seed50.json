@@ -1,0 +1,20 @@
+{
+  "dataset": "deepship",
+  "seed": 50,
+  "manifest_sha256": "83aa229f682d077dda6b3d50911cd81171cc10c67f4630ffb1b4dd2e24aedd61",
+  "cohort": "robustness_checkpoint_cohort",
+  "ce": {
+    "n_contexts": 938,
+    "context_id_sha256": "8d7e3f41c2abf0a13b41f42429448895f0a582610409f4d38218ede0fc274962",
+    "all3": {
+      "n": 9873,
+      "accuracy": 0.6166312164489011,
+      "macro_f1": 0.600725737047793
+    },
+    "last": {
+      "n": 938,
+      "accuracy": 0.6460554371002132,
+      "macro_f1": 0.6335286731331612
+    }
+  }
+}

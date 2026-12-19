@@ -1,0 +1,91 @@
+﻿recording_id,raw_type,implemented_class,test_recording
+80,Dredger,A,False
+10,Passengers,C,True
+14,Passengers,C,True
+15,Tugboat,A,False
+6,Passengers,C,False
+7,Passengers,C,False
+13,Passengers,C,False
+11,Passengers,C,False
+12,Passengers,C,True
+17,Passengers,C,False
+8,Passengers,C,True
+9,Passengers,C,False
+16,Ocean liner,D,False
+21,Motorboat,B,False
+18,RORO,D,False
+19,RORO,D,True
+20,RORO,D,False
+38,Passengers,C,False
+40,Passengers,C,False
+43,Passengers,C,False
+42,Passengers,C,False
+41,Passengers,C,False
+39,Motorboat,B,False
+45,Motorboat,B,False
+26,Motorboat,B,True
+27,Motorboat,B,False
+28,Trawler,A,True
+31,Tugboat,A,False
+29,Pilot ship,B,True
+30,Pilot ship,B,False
+24,Ocean liner,D,False
+25,Ocean liner,D,True
+22,Ocean liner,D,False
+23,Ocean liner,D,True
+37,Sailboat,B,False
+36,Passengers,C,False
+34,Passengers,C,False
+33,Motorboat,B,False
+35,Passengers,C,False
+32,Passengers,C,False
+46,Mussel boat,A,False
+54,Passengers,C,True
+56,Sailboat,B,False
+57,Sailboat,B,False
+47,Mussel boat,A,False
+50,Motorboat,B,False
+48,Mussel boat,A,False
+53,Passengers,C,False
+51,Motorboat,B,True
+52,Motorboat,B,False
+49,Mussel boat,A,False
+55,Passengers,C,False
+62,Passengers,C,True
+63,Passengers,C,False
+67,Passengers,C,False
+58,RORO,D,False
+66,Mussel boat,A,False
+60,Passengers,C,False
+59,Passengers,C,False
+65,Passengers,C,False
+61,Passengers,C,False
+64,Passengers,C,False
+68,Sailboat,B,False
+71,Ocean liner,D,False
+77,Motorboat,B,False
+75,Fishboat,A,True
+79,Motorboat,B,False
+73,Fishboat,A,False
+76,Fishboat,A,False
+72,Motorboat,B,False
+74,fishboat,A,True
+70,Motorboat,B,True
+69,Ocean liner,D,False
+78,RORO,D,False
+85,Natural ambient noise,E,False
+86,Natural ambient noise,E,False
+87,Natural ambient noise,E,False
+88,Natural ambient noise,E,False
+89,Natural ambient noise,E,True
+90,Natural ambient noise,E,False
+91,Natural ambient noise,E,True
+92,Natural ambient noise,E,False
+81,Natural ambient noise,E,False
+83,Natural ambient noise,E,True
+82,Natural ambient noise,E,False
+84,Natural ambient noise,E,False
+93,Dredger,A,False
+94,Dredger,A,True
+95,Dredger,A,False
+96,Dredger,A,False

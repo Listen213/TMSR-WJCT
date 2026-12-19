@@ -1,0 +1,15 @@
+autodl_root: /root/autodl-tmp
+source_projects:
+  shipsear: ShipsEar_CausalContext_PaperSuite_V1_Standalone
+  deepship: DeepShip_CausalContext_PaperSuite_V2_Standalone
+  wolfset: Wolfset_CausalContext_PaperSuite_V1_Standalone
+extra_project: ESWA_CausalContext_ExtraExperiments_V1
+final_project: ESWA_CausalContext_FinalReviewerExperiments_V1_Standalone
+reviewer_patch_project: ESWA_CausalContext_ReviewerPatch_V1
+seeds: [42,43,44,45,46,47,48,49,50,51]
+datasets: [shipsear, deepship, wolfset]
+runtime:
+  device: cuda
+  eval_batch_size: 256
+  cpu_threads: 4
+  num_workers: 0

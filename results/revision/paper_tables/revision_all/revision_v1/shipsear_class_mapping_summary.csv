@@ -1,0 +1,14 @@
+﻿raw_type,implemented_class,recordings,test_recordings
+Dredger,A,5,1
+Fishboat,A,3,1
+Motorboat,B,13,3
+Mussel boat,A,5,0
+Natural ambient noise,E,12,3
+Ocean liner,D,7,2
+Passengers,C,30,6
+Pilot ship,B,2,1
+RORO,D,5,1
+Sailboat,B,4,0
+Trawler,A,1,1
+Tugboat,A,2,0
+fishboat,A,1,1
